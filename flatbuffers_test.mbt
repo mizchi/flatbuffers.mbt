@@ -358,8 +358,8 @@ test "monster schema simulation" {
 
   // Check inventory
   inspect(m.get_vector_length(3), content="4")
-  inspect(m.get_vector_byte(3, 0), content="b'\\x01'")
-  inspect(m.get_vector_byte(3, 3), content="b'\\x04'")
+  inspect(m.get_vector_byte(3, 0).to_int(), content="1")
+  inspect(m.get_vector_byte(3, 3).to_int(), content="4")
 
   // Check weapons
   inspect(m.get_vector_length(5), content="2")
@@ -1030,8 +1030,8 @@ test "json value string" {
 
 ///|
 test "json value string escape" {
-  let v = @flatbuffers.JsonValue::string("line1\nline2")
-  inspect(v.to_string(), content="\"line1\\nline2\"")
+  let v = @flatbuffers.JsonValue::string("日本語\nmoon🌕 \"quoted\" \\")
+  inspect(v.to_string(), content="\"日本語\\nmoon🌕 \\\"quoted\\\" \\\\\"")
 }
 
 ///|
@@ -1960,15 +1960,16 @@ test "ClientContext operations" {
 test "ServerStream reading" {
   let items = [1, 2, 3, 4, 5]
   let mut idx = 0
-  let stream : @flatbuffers.ServerStream[Int] = @flatbuffers.ServerStream::new(fn() {
-    if idx < items.length() {
-      let val = items[idx]
-      idx = idx + 1
-      Some(val)
-    } else {
-      None
-    }
-  })
+  let stream : @flatbuffers.ServerStream[Int32] = @flatbuffers.ServerStream::new(fn() {
+      if idx < items.length() {
+        let val = items[idx]
+        idx = idx + 1
+        Some(val)
+      } else {
+        None
+      }
+    },
+  )
   inspect(stream.read(), content="Some(1)")
   inspect(stream.read(), content="Some(2)")
   inspect(stream.read(), content="Some(3)")
@@ -1980,9 +1981,9 @@ test "ServerStream reading" {
 
 ///|
 test "ClientStream writing" {
-  let buffer : Array[Int] = []
+  let buffer : Array[Int32] = []
   let mut closed = false
-  let stream : @flatbuffers.ClientStream[Int] = @flatbuffers.ClientStream::new(
+  let stream : @flatbuffers.ClientStream[Int32] = @flatbuffers.ClientStream::new(
     fn(val) {
       buffer.push(val)
       true

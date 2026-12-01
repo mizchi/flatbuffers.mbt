@@ -11,6 +11,7 @@
 
 ///|
 /// gRPC status codes
+#derive(Show, Eq)
 pub(all) enum GrpcStatus {
   Ok // 0
   Cancelled // 1
@@ -29,10 +30,10 @@ pub(all) enum GrpcStatus {
   Unavailable // 14
   DataLoss // 15
   Unauthenticated // 16
-} derive(Show, Eq)
+}
 
 ///|
-pub fn GrpcStatus::code(self : GrpcStatus) -> Int {
+pub fn GrpcStatus::code(self : GrpcStatus) -> Int32 {
   match self {
     Ok => 0
     Cancelled => 1
@@ -55,7 +56,7 @@ pub fn GrpcStatus::code(self : GrpcStatus) -> Int {
 }
 
 ///|
-pub fn GrpcStatus::from_code(code : Int) -> GrpcStatus {
+pub fn GrpcStatus::from_code(code : Int32) -> GrpcStatus {
   match code {
     0 => Ok
     1 => Cancelled
@@ -132,7 +133,7 @@ pub fn Metadata::remove(self : Metadata, key : String) -> Metadata {
 }
 
 ///|
-pub fn Metadata::len(self : Metadata) -> Int {
+pub fn Metadata::len(self : Metadata) -> Int32 {
   self.entries.length()
 }
 
@@ -170,7 +171,7 @@ pub fn GrpcError::with_metadata(
 ///|
 pub impl Show for GrpcError with fn output(self, logger) {
   logger.write_string("GrpcError(")
-  logger.write_string(self.status.to_string())
+  logger.write_string(Show::to_string(self.status))
   logger.write_string(", ")
   logger.write_string(self.message)
   logger.write_string(")")
@@ -183,7 +184,7 @@ pub impl Show for GrpcError with fn output(self, logger) {
 ///|
 /// Options for a gRPC call
 pub struct CallOptions {
-  timeout_ms : Int?
+  timeout_ms : Int32?
   metadata : Metadata
   compression : Bool
 }
@@ -194,7 +195,7 @@ pub fn CallOptions::new() -> CallOptions {
 }
 
 ///|
-pub fn CallOptions::with_timeout(self : CallOptions, ms : Int) -> CallOptions {
+pub fn CallOptions::with_timeout(self : CallOptions, ms : Int32) -> CallOptions {
   { ..self, timeout_ms: Some(ms), }
 }
 
@@ -271,7 +272,7 @@ pub struct MessageFrame {
   /// Compression flag (1 byte)
   compressed : Bool
   /// Message length (4 bytes, big-endian)
-  length : Int
+  length : Int32
   /// Message data
   data : FixedArray[Byte]
 }
@@ -330,22 +331,24 @@ pub fn MessageFrame::decode(data : FixedArray[Byte]) -> MessageFrame? {
 
 ///|
 /// Method type for gRPC
+#derive(Show, Eq)
 pub(all) enum MethodType {
   Unary // Single request, single response
   ServerStreaming // Single request, stream of responses
   ClientStreaming // Stream of requests, single response
   BidirectionalStreaming // Stream of requests, stream of responses
-} derive(Show, Eq)
+}
 
 ///|
 /// Method descriptor
+#derive(Show)
 pub struct MethodDescriptor {
   service_name : String
   method_name : String
   method_type : MethodType
   /// Full method path (e.g., "/package.Service/Method")
   full_path : String
-} derive(Show)
+}
 
 ///|
 pub fn MethodDescriptor::new(
@@ -363,10 +366,11 @@ pub fn MethodDescriptor::new(
 
 ///|
 /// Descriptor for a gRPC service
+#derive(Show)
 pub struct ServiceDescriptor {
   name : String
   methods : Array[MethodDescriptor]
-} derive(Show)
+}
 
 ///|
 pub fn ServiceDescriptor::new(name : String) -> ServiceDescriptor {
@@ -601,13 +605,14 @@ pub fn[T] ClientStream::close(self : ClientStream[T]) -> Unit {
 
 ///|
 /// Channel state
+#derive(Show, Eq)
 pub(all) enum ChannelState {
   Idle
   Connecting
   Ready
   TransientFailure
   Shutdown
-} derive(Show, Eq)
+}
 
 ///|
 /// Abstract channel for gRPC communication
@@ -688,15 +693,16 @@ pub fn ServerInterceptor::new(
 
 ///|
 /// Health check status
+#derive(Show, Eq)
 pub(all) enum ServingStatus {
   Unknown
   Serving
   NotServing
   ServiceUnknown
-} derive(Show, Eq)
+}
 
 ///|
-pub fn ServingStatus::to_int(self : ServingStatus) -> Int {
+pub fn ServingStatus::to_int(self : ServingStatus) -> Int32 {
   match self {
     Unknown => 0
     Serving => 1

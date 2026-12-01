@@ -10,6 +10,7 @@
 
 ///|
 /// FlexBuffer value types
+#derive(Show)
 pub enum FlexType {
   Null // 0
   Int // 1
@@ -39,10 +40,10 @@ pub enum FlexType {
   Blob // 25
   Bool // 26
   VectorBool // 36
-} derive(Show)
+}
 
 ///|
-pub fn FlexType::to_int(self : FlexType) -> Int {
+pub fn FlexType::to_int(self : FlexType) -> Int32 {
   match self {
     Null => 0
     Int => 1
@@ -76,7 +77,7 @@ pub fn FlexType::to_int(self : FlexType) -> Int {
 }
 
 ///|
-pub fn FlexType::from_int(value : Int) -> FlexType {
+pub fn FlexType::from_int(value : Int32) -> FlexType {
   match value {
     0 => Null
     1 => Int
@@ -167,14 +168,18 @@ pub fn FlexType::is_fixed_typed_vector(self : FlexType) -> Bool {
 /// A reference to a value in a FlexBuffer
 pub struct FlexRef {
   data : FixedArray[Byte]
-  offset : Int // Offset where value starts
-  parent_width : Int // Byte width of parent element
-  byte_width : Int // Byte width of this element
+  offset : Int32 // Offset where value starts
+  parent_width : Int32 // Byte width of parent element
+  byte_width : Int32 // Byte width of this element
   flex_type : FlexType // Type of this value
 }
 
 ///|
-fn flex_read_int(data : FixedArray[Byte], offset : Int, width : Int) -> Int64 {
+fn flex_read_int(
+  data : FixedArray[Byte],
+  offset : Int32,
+  width : Int32,
+) -> Int64 {
   match width {
     1 => {
       let v = data[offset].to_int()
@@ -215,7 +220,11 @@ fn flex_read_int(data : FixedArray[Byte], offset : Int, width : Int) -> Int64 {
 }
 
 ///|
-fn flex_read_uint(data : FixedArray[Byte], offset : Int, width : Int) -> UInt64 {
+fn flex_read_uint(
+  data : FixedArray[Byte],
+  offset : Int32,
+  width : Int32,
+) -> UInt64 {
   match width {
     1 => data[offset].to_int().to_uint64()
     2 => {
@@ -246,8 +255,8 @@ fn flex_read_uint(data : FixedArray[Byte], offset : Int, width : Int) -> UInt64 
 ///|
 fn flex_read_float(
   data : FixedArray[Byte],
-  offset : Int,
-  width : Int,
+  offset : Int32,
+  width : Int32,
 ) -> Double {
   match width {
     4 => {
@@ -290,7 +299,7 @@ pub fn FlexRef::from_bytes(data : FixedArray[Byte]) -> FlexRef {
 
 ///|
 /// Get indirect offset (for non-inline types)
-fn FlexRef::indirect_offset(self : FlexRef) -> Int {
+fn FlexRef::indirect_offset(self : FlexRef) -> Int32 {
   match self.flex_type {
     Int | UInt | Float | Bool | Null => self.offset
     _ =>
@@ -326,7 +335,7 @@ pub fn FlexRef::as_int64(self : FlexRef) -> Int64 {
 
 ///|
 /// Get value as Int
-pub fn FlexRef::as_int(self : FlexRef) -> Int {
+pub fn FlexRef::as_int(self : FlexRef) -> Int32 {
   self.as_int64().to_int()
 }
 
@@ -393,7 +402,7 @@ pub fn FlexRef::as_string(self : FlexRef) -> String {
 
 ///|
 /// Get vector length (for Vector, Map, typed vectors)
-pub fn FlexRef::length(self : FlexRef) -> Int {
+pub fn FlexRef::length(self : FlexRef) -> Int32 {
   match self.flex_type {
     Vector
     | VectorInt
@@ -416,7 +425,7 @@ pub fn FlexRef::length(self : FlexRef) -> Int {
 
 ///|
 /// Get element from vector by index
-pub fn FlexRef::get(self : FlexRef, index : Int) -> FlexRef {
+pub fn FlexRef::get(self : FlexRef, index : Int32) -> FlexRef {
   let len = self.length()
   if index < 0 || index >= len {
     return {
@@ -549,11 +558,11 @@ pub fn FlexRef::as_blob(self : FlexRef) -> FixedArray[Byte] {
 /// A value to be written to a FlexBuffer
 pub struct FlexValue {
   flex_type : FlexType
-  min_bit_width : Int // 0=8bit, 1=16bit, 2=32bit, 3=64bit
+  min_bit_width : Int32 // 0=8bit, 1=16bit, 2=32bit, 3=64bit
   value_int : Int64
   value_uint : UInt64
   value_float : Double
-  offset : Int // For non-inline values
+  offset : Int32 // For non-inline values
 }
 
 ///|
@@ -640,7 +649,10 @@ pub fn FlexValue::bool_val(val : Bool) -> FlexValue {
 }
 
 ///|
-pub fn FlexValue::string_ref(offset : Int, min_bit_width : Int) -> FlexValue {
+pub fn FlexValue::string_ref(
+  offset : Int32,
+  min_bit_width : Int32,
+) -> FlexValue {
   {
     flex_type: String,
     min_bit_width,
@@ -653,9 +665,9 @@ pub fn FlexValue::string_ref(offset : Int, min_bit_width : Int) -> FlexValue {
 
 ///|
 pub fn FlexValue::vector_ref(
-  offset : Int,
+  offset : Int32,
   flex_type : FlexType,
-  min_bit_width : Int,
+  min_bit_width : Int32,
 ) -> FlexValue {
   {
     flex_type,
@@ -668,7 +680,7 @@ pub fn FlexValue::vector_ref(
 }
 
 ///|
-pub fn FlexValue::key_ref(offset : Int, min_bit_width : Int) -> FlexValue {
+pub fn FlexValue::key_ref(offset : Int32, min_bit_width : Int32) -> FlexValue {
   {
     flex_type: Key,
     min_bit_width,
@@ -680,7 +692,7 @@ pub fn FlexValue::key_ref(offset : Int, min_bit_width : Int) -> FlexValue {
 }
 
 ///|
-pub fn FlexValue::blob_ref(offset : Int) -> FlexValue {
+pub fn FlexValue::blob_ref(offset : Int32) -> FlexValue {
   {
     flex_type: Blob,
     min_bit_width: 0,
@@ -696,8 +708,8 @@ pub fn FlexValue::blob_ref(offset : Int) -> FlexValue {
 pub struct FlexBuilder {
   buf : Array[Byte]
   stack : Array[FlexValue]
-  string_pool : Map[String, Int]
-  key_pool : Map[String, Int]
+  string_pool : Map[String, Int32]
+  key_pool : Map[String, Int32]
   finished : Bool
 }
 
@@ -743,14 +755,14 @@ pub fn FlexBuilder::add_bool(self : FlexBuilder, val : Bool) -> FlexBuilder {
 }
 
 ///|
-fn flex_write_uint(buf : Array[Byte], val : UInt64, width : Int) -> Unit {
+fn flex_write_uint(buf : Array[Byte], val : UInt64, width : Int32) -> Unit {
   for i = 0; i < width; i = i + 1 {
     buf.push(((val >> (i * 8)) & 0xFFUL).to_byte())
   }
 }
 
 ///|
-fn flex_write_int(buf : Array[Byte], val : Int64, width : Int) -> Unit {
+fn flex_write_int(buf : Array[Byte], val : Int64, width : Int32) -> Unit {
   flex_write_uint(buf, val.reinterpret_as_uint64(), width)
 }
 
@@ -846,7 +858,7 @@ pub fn FlexBuilder::add_blob(
 /// End a map and push it onto the stack
 /// Map format: keys vector followed by values vector with type info
 /// Stack should contain: key1, val1, key2, val2, ... (pairs)
-pub fn FlexBuilder::end_map(self : FlexBuilder, count : Int) -> FlexBuilder {
+pub fn FlexBuilder::end_map(self : FlexBuilder, count : Int32) -> FlexBuilder {
   if count == 0 {
     flex_write_uint(self.buf, 0UL, 1)
     self.stack.push(FlexValue::vector_ref(self.buf.length(), Map, 0))
@@ -947,7 +959,7 @@ pub fn FlexBuilder::end_map(self : FlexBuilder, count : Int) -> FlexBuilder {
 /// End a typed vector of ints
 pub fn FlexBuilder::end_int_vector(
   self : FlexBuilder,
-  count : Int,
+  count : Int32,
 ) -> FlexBuilder {
   if count == 0 {
     flex_write_uint(self.buf, 0UL, 1)
@@ -1004,7 +1016,7 @@ pub fn FlexBuilder::end_int_vector(
 /// End a typed vector of floats
 pub fn FlexBuilder::end_float_vector(
   self : FlexBuilder,
-  count : Int,
+  count : Int32,
 ) -> FlexBuilder {
   if count == 0 {
     flex_write_uint(self.buf, 0UL, 1)
@@ -1044,7 +1056,10 @@ pub fn FlexBuilder::end_float_vector(
 
 ///|
 /// End a vector and push it onto the stack
-pub fn FlexBuilder::end_vector(self : FlexBuilder, count : Int) -> FlexBuilder {
+pub fn FlexBuilder::end_vector(
+  self : FlexBuilder,
+  count : Int32,
+) -> FlexBuilder {
   if count == 0 {
     // For empty vector, write length (0) and point to where data would start
     flex_write_uint(self.buf, 0UL, 1)
@@ -1248,7 +1263,7 @@ pub fn FlexRef::is_vector(self : FlexRef) -> Bool {
 
 ///|
 /// Read a null-terminated key string at offset
-fn read_key_at(data : FixedArray[Byte], offset : Int) -> String {
+fn read_key_at(data : FixedArray[Byte], offset : Int32) -> String {
   let bytes : Array[Byte] = []
   let mut i = offset
   while i < data.length() && data[i] != b'\x00' {

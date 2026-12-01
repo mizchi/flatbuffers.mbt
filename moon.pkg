@@ -1,3 +1,5 @@
 import {
+  "moonbitlang/core/bench",
+  "moonbitlang/core/cmp",
   "moonbitlang/core/encoding/utf8",
 }

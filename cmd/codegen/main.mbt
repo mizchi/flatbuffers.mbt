@@ -112,7 +112,7 @@ fn main {
 }
 
 ///|
-fn count_lines(s : String) -> Int {
+fn count_lines(s : String) -> Int32 {
   let mut count = 1
   for c in s {
     if c == '\n' {

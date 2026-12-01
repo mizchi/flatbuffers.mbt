@@ -15,6 +15,7 @@ pub fn table_to_json_dynamic(Table, ReflectionObject) -> JsonValue
 // Errors
 
 // Types and methods
+#derive(Show)
 pub enum BaseType {
   None
   UType
@@ -35,160 +36,160 @@ pub enum BaseType {
   Union
   Array
   MaxBaseType
-} derive(Show)
-pub fn BaseType::from_int(Int) -> Self
-pub fn BaseType::to_int(Self) -> Int
+}
+pub fn BaseType::from_int(Int32) -> Self
+pub fn BaseType::to_int(Self) -> Int32
 
 pub struct Builder {
   mut buf : FixedArray[Byte]
-  mut head : Int
-  mut minalign : Int
-  mut vtable : Array[Int]
-  mut object_start : Int
-  vtables : Array[Int]
+  mut head : Int32
+  mut minalign : Int32
+  mut vtable : Array[Int32]
+  mut object_start : Int32
+  vtables : Array[Int32]
   mut nested : Bool
   mut finished : Bool
   mut force_defaults : Bool
-  string_cache : Map[String, Int]
+  string_cache : Map[String, Int32]
 }
-pub fn Builder::add_bool(Self, Int, Bool, Bool) -> Unit
-pub fn Builder::add_float32(Self, Int, Float, Float) -> Unit
-pub fn Builder::add_float64(Self, Int, Double, Double) -> Unit
-pub fn Builder::add_int16(Self, Int, Int, Int) -> Unit
-pub fn Builder::add_int32(Self, Int, Int, Int) -> Unit
-pub fn Builder::add_int64(Self, Int, Int64, Int64) -> Unit
-pub fn Builder::add_int8(Self, Int, Int, Int) -> Unit
-pub fn Builder::add_offset(Self, Int, Int) -> Unit
-pub fn Builder::add_struct(Self, Int, Int) -> Unit
-pub fn Builder::add_uint16(Self, Int, Int, Int) -> Unit
-pub fn Builder::add_uint32(Self, Int, UInt, UInt) -> Unit
-pub fn Builder::add_uint64(Self, Int, UInt64, UInt64) -> Unit
-pub fn Builder::add_uint8(Self, Int, Int, Int) -> Unit
-pub fn Builder::add_union(Self, Int, Int, Int, Int) -> Unit
+pub fn Builder::add_bool(Self, Int32, Bool, Bool) -> Unit
+pub fn Builder::add_float32(Self, Int32, Float, Float) -> Unit
+pub fn Builder::add_float64(Self, Int32, Double, Double) -> Unit
+pub fn Builder::add_int16(Self, Int32, Int32, Int32) -> Unit
+pub fn Builder::add_int32(Self, Int32, Int32, Int32) -> Unit
+pub fn Builder::add_int64(Self, Int32, Int64, Int64) -> Unit
+pub fn Builder::add_int8(Self, Int32, Int32, Int32) -> Unit
+pub fn Builder::add_offset(Self, Int32, Int32) -> Unit
+pub fn Builder::add_struct(Self, Int32, Int32) -> Unit
+pub fn Builder::add_uint16(Self, Int32, Int32, Int32) -> Unit
+pub fn Builder::add_uint32(Self, Int32, UInt32, UInt32) -> Unit
+pub fn Builder::add_uint64(Self, Int32, UInt64, UInt64) -> Unit
+pub fn Builder::add_uint8(Self, Int32, Int32, Int32) -> Unit
+pub fn Builder::add_union(Self, Int32, Int32, Int32, Int32) -> Unit
 pub fn Builder::clear_string_cache(Self) -> Unit
-pub fn Builder::create_bool_vector(Self, Array[Bool]) -> Int
-pub fn Builder::create_byte_vector(Self, FixedArray[Byte]) -> Int
-pub fn Builder::create_float64_vector(Self, Array[Double]) -> Int
-pub fn Builder::create_int32_vector(Self, Array[Int]) -> Int
-pub fn Builder::create_int64_vector(Self, Array[Int64]) -> Int
-pub fn Builder::create_nested_flatbuffer(Self, FixedArray[Byte]) -> Int
-pub fn Builder::create_nested_flatbuffer_from_builder(Self, Self) -> Int
-pub fn Builder::create_offset_vector(Self, Array[Int]) -> Int
-pub fn Builder::create_shared_string(Self, String) -> Int
-pub fn Builder::create_string(Self, String) -> Int
-pub fn Builder::create_string_vector(Self, Array[String]) -> Int
-pub fn Builder::end_object(Self) -> Int
-pub fn Builder::end_vector(Self, Int) -> Int
-pub fn Builder::finish(Self, Int) -> Unit
-pub fn Builder::finish_size_prefixed(Self, Int) -> Unit
-pub fn Builder::finish_with_identifier(Self, Int, String) -> Unit
+pub fn Builder::create_bool_vector(Self, Array[Bool]) -> Int32
+pub fn Builder::create_byte_vector(Self, FixedArray[Byte]) -> Int32
+pub fn Builder::create_float64_vector(Self, Array[Double]) -> Int32
+pub fn Builder::create_int32_vector(Self, Array[Int32]) -> Int32
+pub fn Builder::create_int64_vector(Self, Array[Int64]) -> Int32
+pub fn Builder::create_nested_flatbuffer(Self, FixedArray[Byte]) -> Int32
+pub fn Builder::create_nested_flatbuffer_from_builder(Self, Self) -> Int32
+pub fn Builder::create_offset_vector(Self, Array[Int32]) -> Int32
+pub fn Builder::create_shared_string(Self, String) -> Int32
+pub fn Builder::create_string(Self, String) -> Int32
+pub fn Builder::create_string_vector(Self, Array[String]) -> Int32
+pub fn Builder::end_object(Self) -> Int32
+pub fn Builder::end_vector(Self, Int32) -> Int32
+pub fn Builder::finish(Self, Int32) -> Unit
+pub fn Builder::finish_size_prefixed(Self, Int32) -> Unit
+pub fn Builder::finish_with_identifier(Self, Int32, String) -> Unit
 pub fn Builder::get_force_defaults(Self) -> Bool
-pub fn Builder::new(initial_size? : Int) -> Self
-pub fn Builder::offset(Self) -> Int
+pub fn Builder::new(initial_size? : Int32) -> Self
+pub fn Builder::offset(Self) -> Int32
 pub fn Builder::place_bool(Self, Bool) -> Unit
 pub fn Builder::place_float32(Self, Float) -> Unit
 pub fn Builder::place_float64(Self, Double) -> Unit
-pub fn Builder::place_int16(Self, Int) -> Unit
-pub fn Builder::place_int32(Self, Int) -> Unit
+pub fn Builder::place_int16(Self, Int32) -> Unit
+pub fn Builder::place_int32(Self, Int32) -> Unit
 pub fn Builder::place_int64(Self, Int64) -> Unit
-pub fn Builder::place_int8(Self, Int) -> Unit
-pub fn Builder::place_uint16(Self, Int) -> Unit
-pub fn Builder::place_uint32(Self, UInt) -> Unit
+pub fn Builder::place_int8(Self, Int32) -> Unit
+pub fn Builder::place_uint16(Self, Int32) -> Unit
+pub fn Builder::place_uint32(Self, UInt32) -> Unit
 pub fn Builder::place_uint64(Self, UInt64) -> Unit
-pub fn Builder::place_uint8(Self, Int) -> Unit
-pub fn Builder::prep(Self, Int, Int) -> Unit
-pub fn Builder::prep_struct(Self, Int, Int) -> Int
+pub fn Builder::place_uint8(Self, Int32) -> Unit
+pub fn Builder::prep(Self, Int32, Int32) -> Unit
+pub fn Builder::prep_struct(Self, Int32, Int32) -> Int32
 pub fn Builder::reset(Self) -> Unit
 pub fn Builder::set_force_defaults(Self, Bool) -> Unit
-pub fn Builder::slot(Self, Int) -> Unit
-pub fn Builder::start_object(Self, Int) -> Unit
-pub fn Builder::start_vector(Self, Int, Int, Int) -> Unit
+pub fn Builder::slot(Self, Int32) -> Unit
+pub fn Builder::start_object(Self, Int32) -> Unit
+pub fn Builder::start_vector(Self, Int32, Int32, Int32) -> Unit
 pub fn Builder::struct_add_double(Self, Double) -> Unit
 pub fn Builder::struct_add_float(Self, Float) -> Unit
-pub fn Builder::struct_add_int16(Self, Int) -> Unit
-pub fn Builder::struct_add_int32(Self, Int) -> Unit
+pub fn Builder::struct_add_int16(Self, Int32) -> Unit
+pub fn Builder::struct_add_int32(Self, Int32) -> Unit
 pub fn Builder::struct_add_int64(Self, Int64) -> Unit
-pub fn Builder::struct_add_int8(Self, Int) -> Unit
-pub fn Builder::struct_pad(Self, Int) -> Unit
+pub fn Builder::struct_add_int8(Self, Int32) -> Unit
+pub fn Builder::struct_pad(Self, Int32) -> Unit
 pub fn Builder::to_bytes(Self) -> Bytes
 pub fn Builder::to_fixed_array(Self) -> FixedArray[Byte]
 pub fn Builder::write_byte(Self, Byte) -> Unit
 pub fn Builder::write_float32(Self, Float) -> Unit
 pub fn Builder::write_float64(Self, Double) -> Unit
-pub fn Builder::write_int16(Self, Int) -> Unit
-pub fn Builder::write_int32(Self, Int) -> Unit
+pub fn Builder::write_int16(Self, Int32) -> Unit
+pub fn Builder::write_int32(Self, Int32) -> Unit
 pub fn Builder::write_int64(Self, Int64) -> Unit
-pub fn Builder::write_int8(Self, Int) -> Unit
-pub fn Builder::write_uint16(Self, Int) -> Unit
-pub fn Builder::write_uint32(Self, UInt) -> Unit
+pub fn Builder::write_int8(Self, Int32) -> Unit
+pub fn Builder::write_uint16(Self, Int32) -> Unit
+pub fn Builder::write_uint32(Self, UInt32) -> Unit
 pub fn Builder::write_uint64(Self, UInt64) -> Unit
-pub fn Builder::write_uint8(Self, Int) -> Unit
+pub fn Builder::write_uint8(Self, Int32) -> Unit
 
 pub struct BuilderPool {
   pool : Array[Builder]
-  default_size : Int
+  default_size : Int32
 }
 pub fn BuilderPool::acquire(Self) -> Builder
-pub fn BuilderPool::new(pool_size? : Int, default_buffer_size? : Int) -> Self
+pub fn BuilderPool::new(pool_size? : Int32, default_buffer_size? : Int32) -> Self
 pub fn BuilderPool::release(Self, Builder) -> Unit
 
 pub struct ByteBuffer {
   data : FixedArray[Byte]
-  pos : Int
+  pos : Int32
 }
 pub fn ByteBuffer::from_bytes(Bytes) -> Self
-pub fn ByteBuffer::get_byte(Self, Int) -> Byte
+pub fn ByteBuffer::get_byte(Self, Int32) -> Byte
 pub fn ByteBuffer::get_identifier(Self) -> String
-pub fn ByteBuffer::get_root_offset(Self) -> Int
+pub fn ByteBuffer::get_root_offset(Self) -> Int32
 pub fn ByteBuffer::has_identifier(Self, String) -> Bool
-pub fn ByteBuffer::length(Self) -> Int
+pub fn ByteBuffer::length(Self) -> Int32
 pub fn ByteBuffer::new(FixedArray[Byte]) -> Self
-pub fn ByteBuffer::read_float32(Self, Int) -> Float
-pub fn ByteBuffer::read_float64(Self, Int) -> Double
-pub fn ByteBuffer::read_int16(Self, Int) -> Int
-pub fn ByteBuffer::read_int32(Self, Int) -> Int
-pub fn ByteBuffer::read_int64(Self, Int) -> Int64
-pub fn ByteBuffer::read_int8(Self, Int) -> Int
-pub fn ByteBuffer::read_string(Self, Int) -> String
-pub fn ByteBuffer::read_uint16(Self, Int) -> Int
-pub fn ByteBuffer::read_uint32(Self, Int) -> UInt
-pub fn ByteBuffer::read_uint64(Self, Int) -> UInt64
-pub fn ByteBuffer::read_uint8(Self, Int) -> Int
+pub fn ByteBuffer::read_float32(Self, Int32) -> Float
+pub fn ByteBuffer::read_float64(Self, Int32) -> Double
+pub fn ByteBuffer::read_int16(Self, Int32) -> Int32
+pub fn ByteBuffer::read_int32(Self, Int32) -> Int32
+pub fn ByteBuffer::read_int64(Self, Int32) -> Int64
+pub fn ByteBuffer::read_int8(Self, Int32) -> Int32
+pub fn ByteBuffer::read_string(Self, Int32) -> String
+pub fn ByteBuffer::read_uint16(Self, Int32) -> Int32
+pub fn ByteBuffer::read_uint32(Self, Int32) -> UInt32
+pub fn ByteBuffer::read_uint64(Self, Int32) -> UInt64
+pub fn ByteBuffer::read_uint8(Self, Int32) -> Int32
 pub fn ByteBuffer::verify(Self) -> Bool
 pub fn ByteBuffer::verify_size_prefixed(Self) -> Bool
 pub fn ByteBuffer::verify_with_identifier(Self, String) -> Bool
-pub fn ByteBuffer::write_bool(Self, Int, Bool) -> Unit
-pub fn ByteBuffer::write_float32(Self, Int, Float) -> Unit
-pub fn ByteBuffer::write_float64(Self, Int, Double) -> Unit
-pub fn ByteBuffer::write_int16(Self, Int, Int) -> Unit
-pub fn ByteBuffer::write_int32(Self, Int, Int) -> Unit
-pub fn ByteBuffer::write_int64(Self, Int, Int64) -> Unit
-pub fn ByteBuffer::write_int8(Self, Int, Int) -> Unit
-pub fn ByteBuffer::write_uint16(Self, Int, Int) -> Unit
-pub fn ByteBuffer::write_uint32(Self, Int, UInt) -> Unit
-pub fn ByteBuffer::write_uint64(Self, Int, UInt64) -> Unit
-pub fn ByteBuffer::write_uint8(Self, Int, Int) -> Unit
+pub fn ByteBuffer::write_bool(Self, Int32, Bool) -> Unit
+pub fn ByteBuffer::write_float32(Self, Int32, Float) -> Unit
+pub fn ByteBuffer::write_float64(Self, Int32, Double) -> Unit
+pub fn ByteBuffer::write_int16(Self, Int32, Int32) -> Unit
+pub fn ByteBuffer::write_int32(Self, Int32, Int32) -> Unit
+pub fn ByteBuffer::write_int64(Self, Int32, Int64) -> Unit
+pub fn ByteBuffer::write_int8(Self, Int32, Int32) -> Unit
+pub fn ByteBuffer::write_uint16(Self, Int32, Int32) -> Unit
+pub fn ByteBuffer::write_uint32(Self, Int32, UInt32) -> Unit
+pub fn ByteBuffer::write_uint64(Self, Int32, UInt64) -> Unit
+pub fn ByteBuffer::write_uint8(Self, Int32, Int32) -> Unit
 
 pub struct CachedTableReader {
   table : Table
-  vtable_offset : Int
-  vtable_size : Int
+  vtable_offset : Int32
+  vtable_size : Int32
 }
-pub fn CachedTableReader::get_bool(Self, Int, Bool) -> Bool
-pub fn CachedTableReader::get_float64(Self, Int, Double) -> Double
-pub fn CachedTableReader::get_int32(Self, Int, Int) -> Int
-pub fn CachedTableReader::get_string(Self, Int, String) -> String
+pub fn CachedTableReader::get_bool(Self, Int32, Bool) -> Bool
+pub fn CachedTableReader::get_float64(Self, Int32, Double) -> Double
+pub fn CachedTableReader::get_int32(Self, Int32, Int32) -> Int32
+pub fn CachedTableReader::get_string(Self, Int32, String) -> String
 pub fn CachedTableReader::new(Table) -> Self
 
 pub struct CallOptions {
-  timeout_ms : Int?
+  timeout_ms : Int32?
   metadata : Metadata
   compression : Bool
 }
 pub fn CallOptions::new() -> Self
 pub fn CallOptions::with_compression(Self, Bool) -> Self
 pub fn CallOptions::with_metadata(Self, Metadata) -> Self
-pub fn CallOptions::with_timeout(Self, Int) -> Self
+pub fn CallOptions::with_timeout(Self, Int32) -> Self
 
 pub struct Channel {
   target : String
@@ -201,13 +202,14 @@ pub fn Channel::get_target(Self) -> String
 pub fn Channel::new(String) -> Self
 pub fn Channel::shutdown(Self) -> Unit
 
+#derive(Eq, Show)
 pub(all) enum ChannelState {
   Idle
   Connecting
   Ready
   TransientFailure
   Shutdown
-} derive(Eq, Show)
+}
 
 pub struct ClientContext {
   metadata : Metadata
@@ -244,16 +246,16 @@ pub struct EnumAst {
 
 pub struct EnumVal {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 pub fn EnumVal::name(Self) -> String
-pub fn EnumVal::new(ByteBuffer, Int) -> Self
+pub fn EnumVal::new(ByteBuffer, Int32) -> Self
 pub fn EnumVal::union_type(Self) -> ReflectionType?
 pub fn EnumVal::value(Self) -> Int64
 
 pub struct EnumValueAst {
   name : String
-  value : Int?
+  value : Int32?
 }
 
 pub struct FieldAst {
@@ -261,19 +263,19 @@ pub struct FieldAst {
   field_type : FieldTypeAst
   default_value : String?
   deprecated : Bool
-  id : Int?
+  id : Int32?
 }
 
 pub struct FieldDef {
   name : String
-  slot : Int
+  slot : Int32
   field_type : FieldType
-  default_int : Int
+  default_int : Int32
   default_bool : Bool
 }
-pub fn FieldDef::new(String, Int, FieldType) -> Self
-pub fn FieldDef::with_default_bool(String, Int, Bool) -> Self
-pub fn FieldDef::with_default_int(String, Int, FieldType, Int) -> Self
+pub fn FieldDef::new(String, Int32, FieldType) -> Self
+pub fn FieldDef::with_default_bool(String, Int32, Bool) -> Self
+pub fn FieldDef::with_default_int(String, Int32, FieldType, Int32) -> Self
 
 pub enum FieldType {
   Bool
@@ -324,8 +326,8 @@ pub fn FlatBuffersCodec::new() -> Self
 pub struct FlexBuilder {
   buf : Array[Byte]
   stack : Array[FlexValue]
-  string_pool : Map[String, Int]
-  key_pool : Map[String, Int]
+  string_pool : Map[String, Int32]
+  key_pool : Map[String, Int32]
   finished : Bool
 }
 pub fn FlexBuilder::add_blob(Self, FixedArray[Byte]) -> Self
@@ -336,37 +338,38 @@ pub fn FlexBuilder::add_key(Self, String) -> Self
 pub fn FlexBuilder::add_null(Self) -> Self
 pub fn FlexBuilder::add_string(Self, String) -> Self
 pub fn FlexBuilder::add_uint(Self, UInt64) -> Self
-pub fn FlexBuilder::end_float_vector(Self, Int) -> Self
-pub fn FlexBuilder::end_int_vector(Self, Int) -> Self
-pub fn FlexBuilder::end_map(Self, Int) -> Self
-pub fn FlexBuilder::end_vector(Self, Int) -> Self
+pub fn FlexBuilder::end_float_vector(Self, Int32) -> Self
+pub fn FlexBuilder::end_int_vector(Self, Int32) -> Self
+pub fn FlexBuilder::end_map(Self, Int32) -> Self
+pub fn FlexBuilder::end_vector(Self, Int32) -> Self
 pub fn FlexBuilder::finish(Self) -> FixedArray[Byte]
 pub fn FlexBuilder::new() -> Self
 
 pub struct FlexRef {
   data : FixedArray[Byte]
-  offset : Int
-  parent_width : Int
-  byte_width : Int
+  offset : Int32
+  parent_width : Int32
+  byte_width : Int32
   flex_type : FlexType
 }
 pub fn FlexRef::as_blob(Self) -> FixedArray[Byte]
 pub fn FlexRef::as_bool(Self) -> Bool
 pub fn FlexRef::as_double(Self) -> Double
-pub fn FlexRef::as_int(Self) -> Int
+pub fn FlexRef::as_int(Self) -> Int32
 pub fn FlexRef::as_int64(Self) -> Int64
 pub fn FlexRef::as_string(Self) -> String
 pub fn FlexRef::as_uint64(Self) -> UInt64
 pub fn FlexRef::from_bytes(FixedArray[Byte]) -> Self
-pub fn FlexRef::get(Self, Int) -> Self
+pub fn FlexRef::get(Self, Int32) -> Self
 pub fn FlexRef::get_by_key(Self, String) -> Self
 pub fn FlexRef::get_type(Self) -> FlexType
 pub fn FlexRef::is_map(Self) -> Bool
 pub fn FlexRef::is_null(Self) -> Bool
 pub fn FlexRef::is_vector(Self) -> Bool
 pub fn FlexRef::keys(Self) -> Array[String]
-pub fn FlexRef::length(Self) -> Int
+pub fn FlexRef::length(Self) -> Int32
 
+#derive(Show)
 pub enum FlexType {
   Null
   Int
@@ -396,30 +399,30 @@ pub enum FlexType {
   Blob
   Bool
   VectorBool
-} derive(Show)
-pub fn FlexType::from_int(Int) -> Self
+}
+pub fn FlexType::from_int(Int32) -> Self
 pub fn FlexType::is_fixed_typed_vector(Self) -> Bool
 pub fn FlexType::is_inline(Self) -> Bool
 pub fn FlexType::is_typed_vector(Self) -> Bool
-pub fn FlexType::to_int(Self) -> Int
+pub fn FlexType::to_int(Self) -> Int32
 
 pub struct FlexValue {
   flex_type : FlexType
-  min_bit_width : Int
+  min_bit_width : Int32
   value_int : Int64
   value_uint : UInt64
   value_float : Double
-  offset : Int
+  offset : Int32
 }
-pub fn FlexValue::blob_ref(Int) -> Self
+pub fn FlexValue::blob_ref(Int32) -> Self
 pub fn FlexValue::bool_val(Bool) -> Self
 pub fn FlexValue::float(Double) -> Self
 pub fn FlexValue::int(Int64) -> Self
-pub fn FlexValue::key_ref(Int, Int) -> Self
+pub fn FlexValue::key_ref(Int32, Int32) -> Self
 pub fn FlexValue::null() -> Self
-pub fn FlexValue::string_ref(Int, Int) -> Self
+pub fn FlexValue::string_ref(Int32, Int32) -> Self
 pub fn FlexValue::uint(UInt64) -> Self
-pub fn FlexValue::vector_ref(Int, FlexType, Int) -> Self
+pub fn FlexValue::vector_ref(Int32, FlexType, Int32) -> Self
 
 pub struct GrpcError {
   status : GrpcStatus
@@ -430,6 +433,7 @@ pub fn GrpcError::new(GrpcStatus, String) -> Self
 pub fn GrpcError::with_metadata(GrpcStatus, String, Metadata) -> Self
 pub impl Show for GrpcError
 
+#derive(Eq, Show)
 pub(all) enum GrpcStatus {
   Ok
   Cancelled
@@ -448,9 +452,9 @@ pub(all) enum GrpcStatus {
   Unavailable
   DataLoss
   Unauthenticated
-} derive(Eq, Show)
-pub fn GrpcStatus::code(Self) -> Int
-pub fn GrpcStatus::from_code(Int) -> Self
+}
+pub fn GrpcStatus::code(Self) -> Int32
+pub fn GrpcStatus::from_code(Int32) -> Self
 
 pub struct HealthService {
   status_map : Array[(String, ServingStatus)]
@@ -466,12 +470,12 @@ pub struct JsonObjectBuilder {
 pub fn JsonObjectBuilder::add_array(Self, String, Array[JsonValue]) -> Self
 pub fn JsonObjectBuilder::add_bool(Self, String, Bool) -> Self
 pub fn JsonObjectBuilder::add_float(Self, String, Double) -> Self
-pub fn JsonObjectBuilder::add_int(Self, String, Int) -> Self
+pub fn JsonObjectBuilder::add_int(Self, String, Int32) -> Self
 pub fn JsonObjectBuilder::add_int64(Self, String, Int64) -> Self
 pub fn JsonObjectBuilder::add_null(Self, String) -> Self
 pub fn JsonObjectBuilder::add_object(Self, String, Self) -> Self
 pub fn JsonObjectBuilder::add_string(Self, String, String) -> Self
-pub fn JsonObjectBuilder::add_uint(Self, String, UInt) -> Self
+pub fn JsonObjectBuilder::add_uint(Self, String, UInt32) -> Self
 pub fn JsonObjectBuilder::add_uint64(Self, String, UInt64) -> Self
 pub fn JsonObjectBuilder::add_value(Self, String, JsonValue) -> Self
 pub fn JsonObjectBuilder::build(Self) -> JsonValue
@@ -481,9 +485,9 @@ pub fn JsonObjectBuilder::to_json_string(Self) -> String
 pub enum JsonValue {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Int64(Int64)
-  UInt(UInt)
+  UInt(UInt32)
   UInt64(UInt64)
   Float(Double)
   String(String)
@@ -493,26 +497,26 @@ pub enum JsonValue {
 pub fn JsonValue::array(Array[Self]) -> Self
 pub fn JsonValue::bool(Bool) -> Self
 pub fn JsonValue::float(Double) -> Self
-pub fn JsonValue::int(Int) -> Self
+pub fn JsonValue::int(Int32) -> Self
 pub fn JsonValue::int64(Int64) -> Self
 pub fn JsonValue::null() -> Self
 pub fn JsonValue::object(Array[(String, Self)]) -> Self
 pub fn JsonValue::string(String) -> Self
 pub fn JsonValue::to_string(Self) -> String
-pub fn JsonValue::uint(UInt) -> Self
+pub fn JsonValue::uint(UInt32) -> Self
 pub fn JsonValue::uint64(UInt64) -> Self
 
 pub struct KeyValue {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 pub fn KeyValue::key(Self) -> String
-pub fn KeyValue::new(ByteBuffer, Int) -> Self
+pub fn KeyValue::new(ByteBuffer, Int32) -> Self
 pub fn KeyValue::value(Self) -> String
 
 pub struct MessageFrame {
   compressed : Bool
-  length : Int
+  length : Int32
   data : FixedArray[Byte]
 }
 pub fn MessageFrame::decode(FixedArray[Byte]) -> Self?
@@ -526,45 +530,47 @@ pub fn Metadata::add(Self, String, String) -> Self
 pub fn Metadata::get(Self, String) -> String?
 pub fn Metadata::get_all(Self, String) -> Array[String]
 pub fn Metadata::is_empty(Self) -> Bool
-pub fn Metadata::len(Self) -> Int
+pub fn Metadata::len(Self) -> Int32
 pub fn Metadata::new() -> Self
 pub fn Metadata::remove(Self, String) -> Self
 
+#derive(Show)
 pub struct MethodDescriptor {
   service_name : String
   method_name : String
   method_type : MethodType
   full_path : String
-} derive(Show)
+}
 pub fn MethodDescriptor::new(String, String, MethodType) -> Self
 
+#derive(Eq, Show)
 pub(all) enum MethodType {
   Unary
   ServerStreaming
   ClientStreaming
   BidirectionalStreaming
-} derive(Eq, Show)
+}
 
 pub struct ObjectBuilder {
   builder : Builder
   schema : TableSchema
-  string_offsets : Map[String, Int]
-  vector_offsets : Map[String, Int]
-  table_offsets : Map[String, Int]
+  string_offsets : Map[String, Int32]
+  vector_offsets : Map[String, Int32]
+  table_offsets : Map[String, Int32]
 }
 pub fn ObjectBuilder::add_bool(Self, String, Bool) -> Self
-pub fn ObjectBuilder::add_int16(Self, String, Int) -> Self
-pub fn ObjectBuilder::add_int32(Self, String, Int) -> Self
-pub fn ObjectBuilder::add_uint8(Self, String, Int) -> Self
-pub fn ObjectBuilder::end(Self) -> Int
+pub fn ObjectBuilder::add_int16(Self, String, Int32) -> Self
+pub fn ObjectBuilder::add_int32(Self, String, Int32) -> Self
+pub fn ObjectBuilder::add_uint8(Self, String, Int32) -> Self
+pub fn ObjectBuilder::end(Self) -> Int32
 pub fn ObjectBuilder::finish_buffer(Self) -> Unit
 pub fn ObjectBuilder::finish_fields(Self) -> Unit
 pub fn ObjectBuilder::get_builder(Self) -> Builder
 pub fn ObjectBuilder::new(Builder, TableSchema) -> Self
-pub fn ObjectBuilder::set_int32_vector(Self, String, Array[Int]) -> Self
+pub fn ObjectBuilder::set_int32_vector(Self, String, Array[Int32]) -> Self
 pub fn ObjectBuilder::set_shared_string(Self, String, String) -> Self
 pub fn ObjectBuilder::set_string(Self, String, String) -> Self
-pub fn ObjectBuilder::set_table_offset(Self, String, Int) -> Self
+pub fn ObjectBuilder::set_table_offset(Self, String, Int32) -> Self
 pub fn ObjectBuilder::start(Self) -> Unit
 
 pub struct ObjectReader {
@@ -572,69 +578,69 @@ pub struct ObjectReader {
   schema : TableSchema
 }
 pub fn ObjectReader::get_bool(Self, String) -> Bool
-pub fn ObjectReader::get_int16(Self, String) -> Int
-pub fn ObjectReader::get_int32(Self, String) -> Int
+pub fn ObjectReader::get_int16(Self, String) -> Int32
+pub fn ObjectReader::get_int32(Self, String) -> Int32
 pub fn ObjectReader::get_string(Self, String) -> String
 pub fn ObjectReader::get_table(Self) -> Table
 pub fn ObjectReader::get_table_field(Self, String) -> Table?
-pub fn ObjectReader::get_uint8(Self, String) -> Int
-pub fn ObjectReader::get_vector_length(Self, String) -> Int
+pub fn ObjectReader::get_uint8(Self, String) -> Int32
+pub fn ObjectReader::get_vector_length(Self, String) -> Int32
 pub fn ObjectReader::new(Table, TableSchema) -> Self
 pub fn ObjectReader::to_json(Self) -> JsonValue
 
 pub struct ReflectionEnum {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 pub fn ReflectionEnum::is_union(Self) -> Bool
 pub fn ReflectionEnum::name(Self) -> String
-pub fn ReflectionEnum::new(ByteBuffer, Int) -> Self
+pub fn ReflectionEnum::new(ByteBuffer, Int32) -> Self
 pub fn ReflectionEnum::underlying_type(Self) -> ReflectionType?
-pub fn ReflectionEnum::values(Self, Int) -> EnumVal?
-pub fn ReflectionEnum::values_length(Self) -> Int
+pub fn ReflectionEnum::values(Self, Int32) -> EnumVal?
+pub fn ReflectionEnum::values_length(Self) -> Int32
 
 pub struct ReflectionField {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 pub fn ReflectionField::default_integer(Self) -> Int64
 pub fn ReflectionField::default_real(Self) -> Double
 pub fn ReflectionField::deprecated(Self) -> Bool
 pub fn ReflectionField::field_type(Self) -> ReflectionType?
-pub fn ReflectionField::id(Self) -> Int
+pub fn ReflectionField::id(Self) -> Int32
 pub fn ReflectionField::key(Self) -> Bool
 pub fn ReflectionField::name(Self) -> String
-pub fn ReflectionField::new(ByteBuffer, Int) -> Self
-pub fn ReflectionField::offset(Self) -> Int
+pub fn ReflectionField::new(ByteBuffer, Int32) -> Self
+pub fn ReflectionField::offset(Self) -> Int32
 pub fn ReflectionField::optional(Self) -> Bool
 pub fn ReflectionField::required(Self) -> Bool
 
 pub struct ReflectionObject {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
-pub fn ReflectionObject::bytesize(Self) -> Int
+pub fn ReflectionObject::bytesize(Self) -> Int32
 pub fn ReflectionObject::field_by_name(Self, String) -> ReflectionField?
-pub fn ReflectionObject::fields(Self, Int) -> ReflectionField?
-pub fn ReflectionObject::fields_length(Self) -> Int
+pub fn ReflectionObject::fields(Self, Int32) -> ReflectionField?
+pub fn ReflectionObject::fields_length(Self) -> Int32
 pub fn ReflectionObject::is_struct(Self) -> Bool
-pub fn ReflectionObject::minalign(Self) -> Int
+pub fn ReflectionObject::minalign(Self) -> Int32
 pub fn ReflectionObject::name(Self) -> String
-pub fn ReflectionObject::new(ByteBuffer, Int) -> Self
+pub fn ReflectionObject::new(ByteBuffer, Int32) -> Self
 
 pub struct ReflectionSchema {
   buf : ByteBuffer
 }
 pub fn ReflectionSchema::enum_by_name(Self, String) -> ReflectionEnum?
-pub fn ReflectionSchema::enums(Self, Int) -> ReflectionEnum?
-pub fn ReflectionSchema::enums_length(Self) -> Int
+pub fn ReflectionSchema::enums(Self, Int32) -> ReflectionEnum?
+pub fn ReflectionSchema::enums_length(Self) -> Int32
 pub fn ReflectionSchema::file_ext(Self) -> String
 pub fn ReflectionSchema::file_ident(Self) -> String
 pub fn ReflectionSchema::from_bytes(FixedArray[Byte]) -> Self
 pub fn ReflectionSchema::is_valid(Self) -> Bool
 pub fn ReflectionSchema::object_by_name(Self, String) -> ReflectionObject?
-pub fn ReflectionSchema::objects(Self, Int) -> ReflectionObject?
-pub fn ReflectionSchema::objects_length(Self) -> Int
+pub fn ReflectionSchema::objects(Self, Int32) -> ReflectionObject?
+pub fn ReflectionSchema::objects_length(Self) -> Int32
 pub fn ReflectionSchema::root_table(Self) -> ReflectionObject?
 
 pub struct ReflectionService {
@@ -647,15 +653,15 @@ pub fn ReflectionService::register(Self, ServiceDescriptor) -> Unit
 
 pub struct ReflectionType {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
-pub fn ReflectionType::base_size(Self) -> Int
+pub fn ReflectionType::base_size(Self) -> Int32
 pub fn ReflectionType::base_type(Self) -> BaseType
 pub fn ReflectionType::element(Self) -> BaseType
-pub fn ReflectionType::element_size(Self) -> Int
-pub fn ReflectionType::fixed_length(Self) -> Int
-pub fn ReflectionType::index(Self) -> Int
-pub fn ReflectionType::new(ByteBuffer, Int) -> Self
+pub fn ReflectionType::element_size(Self) -> Int32
+pub fn ReflectionType::fixed_length(Self) -> Int32
+pub fn ReflectionType::index(Self) -> Int32
+pub fn ReflectionType::new(ByteBuffer, Int32) -> Self
 
 pub enum ScalarType {
   Bool
@@ -715,21 +721,23 @@ pub struct ServerStream[T] {
 pub fn[T] ServerStream::new(() -> T?) -> Self[T]
 pub fn[T] ServerStream::read(Self[T]) -> T?
 
+#derive(Show)
 pub struct ServiceDescriptor {
   name : String
   methods : Array[MethodDescriptor]
-} derive(Show)
+}
 pub fn ServiceDescriptor::add_method(Self, MethodDescriptor) -> Self
 pub fn ServiceDescriptor::get_method(Self, String) -> MethodDescriptor?
 pub fn ServiceDescriptor::new(String) -> Self
 
+#derive(Eq, Show)
 pub(all) enum ServingStatus {
   Unknown
   Serving
   NotServing
   ServiceUnknown
-} derive(Eq, Show)
-pub fn ServingStatus::to_int(Self) -> Int
+}
+pub fn ServingStatus::to_int(Self) -> Int32
 
 pub struct StructAst {
   name : String
@@ -738,71 +746,71 @@ pub struct StructAst {
 
 pub struct Table {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
-pub fn Table::get_bool(Self, Int, Bool) -> Bool
-pub fn Table::get_bool_optional(Self, Int) -> Bool?
-pub fn Table::get_float32(Self, Int, Float) -> Float
-pub fn Table::get_float32_optional(Self, Int) -> Float?
-pub fn Table::get_float64(Self, Int, Double) -> Double
-pub fn Table::get_float64_optional(Self, Int) -> Double?
-pub fn Table::get_int16(Self, Int, Int) -> Int
-pub fn Table::get_int16_optional(Self, Int) -> Int?
-pub fn Table::get_int32(Self, Int, Int) -> Int
-pub fn Table::get_int32_optional(Self, Int) -> Int?
-pub fn Table::get_int64(Self, Int, Int64) -> Int64
-pub fn Table::get_int64_optional(Self, Int) -> Int64?
-pub fn Table::get_int8(Self, Int, Int) -> Int
-pub fn Table::get_int8_optional(Self, Int) -> Int?
-pub fn Table::get_nested_flatbuffer(Self, Int) -> ByteBuffer?
-pub fn Table::get_nested_root(Self, Int) -> Self?
+pub fn Table::get_bool(Self, Int32, Bool) -> Bool
+pub fn Table::get_bool_optional(Self, Int32) -> Bool?
+pub fn Table::get_float32(Self, Int32, Float) -> Float
+pub fn Table::get_float32_optional(Self, Int32) -> Float?
+pub fn Table::get_float64(Self, Int32, Double) -> Double
+pub fn Table::get_float64_optional(Self, Int32) -> Double?
+pub fn Table::get_int16(Self, Int32, Int32) -> Int32
+pub fn Table::get_int16_optional(Self, Int32) -> Int32?
+pub fn Table::get_int32(Self, Int32, Int32) -> Int32
+pub fn Table::get_int32_optional(Self, Int32) -> Int32?
+pub fn Table::get_int64(Self, Int32, Int64) -> Int64
+pub fn Table::get_int64_optional(Self, Int32) -> Int64?
+pub fn Table::get_int8(Self, Int32, Int32) -> Int32
+pub fn Table::get_int8_optional(Self, Int32) -> Int32?
+pub fn Table::get_nested_flatbuffer(Self, Int32) -> ByteBuffer?
+pub fn Table::get_nested_root(Self, Int32) -> Self?
 pub fn Table::get_root(ByteBuffer) -> Self
 pub fn Table::get_root_size_prefixed(ByteBuffer) -> Self
-pub fn Table::get_string(Self, Int, String) -> String
-pub fn Table::get_string_optional(Self, Int) -> String?
-pub fn Table::get_struct(Self, Int) -> Int?
-pub fn Table::get_table(Self, Int) -> Self?
-pub fn Table::get_table_offset(Self, Int) -> Int?
-pub fn Table::get_uint16(Self, Int, Int) -> Int
-pub fn Table::get_uint16_optional(Self, Int) -> Int?
-pub fn Table::get_uint32(Self, Int, UInt) -> UInt
-pub fn Table::get_uint32_optional(Self, Int) -> UInt?
-pub fn Table::get_uint64(Self, Int, UInt64) -> UInt64
-pub fn Table::get_uint64_optional(Self, Int) -> UInt64?
-pub fn Table::get_uint8(Self, Int, Int) -> Int
-pub fn Table::get_uint8_optional(Self, Int) -> Int?
-pub fn Table::get_union_table(Self, Int) -> Self?
-pub fn Table::get_union_type(Self, Int) -> Int
-pub fn Table::get_vector_byte(Self, Int, Int) -> Byte
-pub fn Table::get_vector_bytes_slice(Self, Int) -> FixedArray[Byte]
-pub fn Table::get_vector_float64(Self, Int, Int) -> Double
-pub fn Table::get_vector_float64_batch(Self, Int, Int, Int) -> Array[Double]
-pub fn Table::get_vector_int32(Self, Int, Int) -> Int
-pub fn Table::get_vector_int32_batch(Self, Int, Int, Int) -> Array[Int]
-pub fn Table::get_vector_length(Self, Int) -> Int
-pub fn Table::get_vector_start(Self, Int) -> Int
-pub fn Table::get_vector_string(Self, Int, Int) -> String
-pub fn Table::get_vector_table(Self, Int, Int) -> Self?
-pub fn Table::has_field(Self, Int) -> Bool
-pub fn Table::mutate_bool(Self, Int, Bool) -> Bool
-pub fn Table::mutate_float32(Self, Int, Float) -> Bool
-pub fn Table::mutate_float64(Self, Int, Double) -> Bool
-pub fn Table::mutate_int16(Self, Int, Int) -> Bool
-pub fn Table::mutate_int32(Self, Int, Int) -> Bool
-pub fn Table::mutate_int64(Self, Int, Int64) -> Bool
-pub fn Table::mutate_int8(Self, Int, Int) -> Bool
-pub fn Table::mutate_uint16(Self, Int, Int) -> Bool
-pub fn Table::mutate_uint32(Self, Int, UInt) -> Bool
-pub fn Table::mutate_uint64(Self, Int, UInt64) -> Bool
-pub fn Table::mutate_uint8(Self, Int, Int) -> Bool
-pub fn Table::mutate_vector_byte(Self, Int, Int, Byte) -> Bool
-pub fn Table::mutate_vector_float64(Self, Int, Int, Double) -> Bool
-pub fn Table::mutate_vector_int32(Self, Int, Int, Int) -> Bool
-pub fn Table::new(ByteBuffer, Int) -> Self
-pub fn Table::vector_byte_to_json(Self, Int) -> JsonValue
-pub fn Table::vector_int32_to_json(Self, Int) -> JsonValue
-pub fn Table::verify_nested_flatbuffer(Self, Int, Verifier) -> Bool
-pub fn Table::vtable_offset(Self, Int) -> Int
+pub fn Table::get_string(Self, Int32, String) -> String
+pub fn Table::get_string_optional(Self, Int32) -> String?
+pub fn Table::get_struct(Self, Int32) -> Int32?
+pub fn Table::get_table(Self, Int32) -> Self?
+pub fn Table::get_table_offset(Self, Int32) -> Int32?
+pub fn Table::get_uint16(Self, Int32, Int32) -> Int32
+pub fn Table::get_uint16_optional(Self, Int32) -> Int32?
+pub fn Table::get_uint32(Self, Int32, UInt32) -> UInt32
+pub fn Table::get_uint32_optional(Self, Int32) -> UInt32?
+pub fn Table::get_uint64(Self, Int32, UInt64) -> UInt64
+pub fn Table::get_uint64_optional(Self, Int32) -> UInt64?
+pub fn Table::get_uint8(Self, Int32, Int32) -> Int32
+pub fn Table::get_uint8_optional(Self, Int32) -> Int32?
+pub fn Table::get_union_table(Self, Int32) -> Self?
+pub fn Table::get_union_type(Self, Int32) -> Int32
+pub fn Table::get_vector_byte(Self, Int32, Int32) -> Byte
+pub fn Table::get_vector_bytes_slice(Self, Int32) -> FixedArray[Byte]
+pub fn Table::get_vector_float64(Self, Int32, Int32) -> Double
+pub fn Table::get_vector_float64_batch(Self, Int32, Int32, Int32) -> Array[Double]
+pub fn Table::get_vector_int32(Self, Int32, Int32) -> Int32
+pub fn Table::get_vector_int32_batch(Self, Int32, Int32, Int32) -> Array[Int32]
+pub fn Table::get_vector_length(Self, Int32) -> Int32
+pub fn Table::get_vector_start(Self, Int32) -> Int32
+pub fn Table::get_vector_string(Self, Int32, Int32) -> String
+pub fn Table::get_vector_table(Self, Int32, Int32) -> Self?
+pub fn Table::has_field(Self, Int32) -> Bool
+pub fn Table::mutate_bool(Self, Int32, Bool) -> Bool
+pub fn Table::mutate_float32(Self, Int32, Float) -> Bool
+pub fn Table::mutate_float64(Self, Int32, Double) -> Bool
+pub fn Table::mutate_int16(Self, Int32, Int32) -> Bool
+pub fn Table::mutate_int32(Self, Int32, Int32) -> Bool
+pub fn Table::mutate_int64(Self, Int32, Int64) -> Bool
+pub fn Table::mutate_int8(Self, Int32, Int32) -> Bool
+pub fn Table::mutate_uint16(Self, Int32, Int32) -> Bool
+pub fn Table::mutate_uint32(Self, Int32, UInt32) -> Bool
+pub fn Table::mutate_uint64(Self, Int32, UInt64) -> Bool
+pub fn Table::mutate_uint8(Self, Int32, Int32) -> Bool
+pub fn Table::mutate_vector_byte(Self, Int32, Int32, Byte) -> Bool
+pub fn Table::mutate_vector_float64(Self, Int32, Int32, Double) -> Bool
+pub fn Table::mutate_vector_int32(Self, Int32, Int32, Int32) -> Bool
+pub fn Table::new(ByteBuffer, Int32) -> Self
+pub fn Table::vector_byte_to_json(Self, Int32) -> JsonValue
+pub fn Table::vector_int32_to_json(Self, Int32) -> JsonValue
+pub fn Table::verify_nested_flatbuffer(Self, Int32, Verifier) -> Bool
+pub fn Table::vtable_offset(Self, Int32) -> Int32
 
 pub struct TableAst {
   name : String
@@ -812,9 +820,9 @@ pub struct TableAst {
 pub struct TableSchema {
   name : String
   fields : Array[FieldDef]
-  field_map : Map[String, Int]
+  field_map : Map[String, Int32]
 }
-pub fn TableSchema::field_count(Self) -> Int
+pub fn TableSchema::field_count(Self) -> Int32
 pub fn TableSchema::get_field(Self, String) -> FieldDef?
 pub fn TableSchema::new(String, Array[FieldDef]) -> Self
 
@@ -826,30 +834,30 @@ pub struct UnionAst {
 pub struct Verifier {
   buf : ByteBuffer
   opts : VerifierOptions
-  mut depth : Int
-  mut num_tables : Int
+  mut depth : Int32
+  mut num_tables : Int32
 }
 pub fn Verifier::from_buffer(ByteBuffer) -> Self
 pub fn Verifier::new(ByteBuffer, VerifierOptions) -> Self
 pub fn Verifier::pop_depth(Self) -> Unit
 pub fn Verifier::push_depth(Self) -> Bool
-pub fn Verifier::verify_alignment(Self, Int, Int) -> Bool
+pub fn Verifier::verify_alignment(Self, Int32, Int32) -> Bool
 pub fn Verifier::verify_buffer(Self) -> Bool
 pub fn Verifier::verify_buffer_with_identifier(Self, String) -> Bool
-pub fn Verifier::verify_range(Self, Int, Int) -> Bool
-pub fn Verifier::verify_scalar(Self, Int, Int) -> Bool
+pub fn Verifier::verify_range(Self, Int32, Int32) -> Bool
+pub fn Verifier::verify_scalar(Self, Int32, Int32) -> Bool
 pub fn Verifier::verify_size_prefixed_buffer(Self) -> Bool
-pub fn Verifier::verify_string(Self, Int) -> Bool
-pub fn Verifier::verify_table_start(Self, Int) -> Bool
-pub fn Verifier::verify_vector(Self, Int, Int) -> Bool
+pub fn Verifier::verify_string(Self, Int32) -> Bool
+pub fn Verifier::verify_table_start(Self, Int32) -> Bool
+pub fn Verifier::verify_vector(Self, Int32, Int32) -> Bool
 
 pub struct VerifierOptions {
-  max_depth : Int
-  max_tables : Int
+  max_depth : Int32
+  max_tables : Int32
   check_alignment : Bool
 }
 pub fn VerifierOptions::default() -> Self
-pub fn VerifierOptions::new(Int, Int, Bool) -> Self
+pub fn VerifierOptions::new(Int32, Int32, Bool) -> Self
 
 // Type aliases
 
