@@ -11,6 +11,7 @@
 
 ///|
 /// Base types for FlatBuffers fields
+#derive(Show)
 pub enum BaseType {
   None // 0
   UType // 1 - union type field
@@ -31,10 +32,10 @@ pub enum BaseType {
   Union // 16
   Array // 17
   MaxBaseType // 18
-} derive(Show)
+}
 
 ///|
-pub fn BaseType::from_int(value : Int) -> BaseType {
+pub fn BaseType::from_int(value : Int32) -> BaseType {
   match value {
     0 => None
     1 => UType
@@ -60,7 +61,7 @@ pub fn BaseType::from_int(value : Int) -> BaseType {
 }
 
 ///|
-pub fn BaseType::to_int(self : BaseType) -> Int {
+pub fn BaseType::to_int(self : BaseType) -> Int32 {
   match self {
     None => 0
     UType => 1
@@ -92,11 +93,11 @@ pub fn BaseType::to_int(self : BaseType) -> Int {
 /// Type information for a field
 pub struct ReflectionType {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn ReflectionType::new(buf : ByteBuffer, pos : Int) -> ReflectionType {
+pub fn ReflectionType::new(buf : ByteBuffer, pos : Int32) -> ReflectionType {
   { buf, pos, }
 }
 
@@ -116,28 +117,28 @@ pub fn ReflectionType::element(self : ReflectionType) -> BaseType {
 
 ///|
 /// Get the index to the object (for Obj type)
-pub fn ReflectionType::index(self : ReflectionType) -> Int {
+pub fn ReflectionType::index(self : ReflectionType) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_int32(2, -1)
 }
 
 ///|
 /// Get fixed length (for Array type)
-pub fn ReflectionType::fixed_length(self : ReflectionType) -> Int {
+pub fn ReflectionType::fixed_length(self : ReflectionType) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_uint16(3, 0)
 }
 
 ///|
 /// Get base size (in bytes)
-pub fn ReflectionType::base_size(self : ReflectionType) -> Int {
+pub fn ReflectionType::base_size(self : ReflectionType) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_uint32(4, 4U).reinterpret_as_int()
 }
 
 ///|
 /// Get element size (for vectors)
-pub fn ReflectionType::element_size(self : ReflectionType) -> Int {
+pub fn ReflectionType::element_size(self : ReflectionType) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_uint32(5, 0U).reinterpret_as_int()
 }
@@ -150,11 +151,11 @@ pub fn ReflectionType::element_size(self : ReflectionType) -> Int {
 /// Key-value pair for attributes
 pub struct KeyValue {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn KeyValue::new(buf : ByteBuffer, pos : Int) -> KeyValue {
+pub fn KeyValue::new(buf : ByteBuffer, pos : Int32) -> KeyValue {
   { buf, pos, }
 }
 
@@ -178,11 +179,11 @@ pub fn KeyValue::value(self : KeyValue) -> String {
 /// An enumeration value
 pub struct EnumVal {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn EnumVal::new(buf : ByteBuffer, pos : Int) -> EnumVal {
+pub fn EnumVal::new(buf : ByteBuffer, pos : Int32) -> EnumVal {
   { buf, pos, }
 }
 
@@ -216,11 +217,11 @@ pub fn EnumVal::union_type(self : EnumVal) -> ReflectionType? {
 /// An enumeration type definition
 pub struct ReflectionEnum {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn ReflectionEnum::new(buf : ByteBuffer, pos : Int) -> ReflectionEnum {
+pub fn ReflectionEnum::new(buf : ByteBuffer, pos : Int32) -> ReflectionEnum {
   { buf, pos, }
 }
 
@@ -231,13 +232,13 @@ pub fn ReflectionEnum::name(self : ReflectionEnum) -> String {
 }
 
 ///|
-pub fn ReflectionEnum::values_length(self : ReflectionEnum) -> Int {
+pub fn ReflectionEnum::values_length(self : ReflectionEnum) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_vector_length(1)
 }
 
 ///|
-pub fn ReflectionEnum::values(self : ReflectionEnum, index : Int) -> EnumVal? {
+pub fn ReflectionEnum::values(self : ReflectionEnum, index : Int32) -> EnumVal? {
   let table = Table::new(self.buf, self.pos)
   match table.get_vector_table(1, index) {
     Some(t) => Some(EnumVal::new(self.buf, t.pos))
@@ -270,11 +271,11 @@ pub fn ReflectionEnum::underlying_type(
 /// A field definition in a table or struct
 pub struct ReflectionField {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn ReflectionField::new(buf : ByteBuffer, pos : Int) -> ReflectionField {
+pub fn ReflectionField::new(buf : ByteBuffer, pos : Int32) -> ReflectionField {
   { buf, pos, }
 }
 
@@ -294,13 +295,13 @@ pub fn ReflectionField::field_type(self : ReflectionField) -> ReflectionType? {
 }
 
 ///|
-pub fn ReflectionField::id(self : ReflectionField) -> Int {
+pub fn ReflectionField::id(self : ReflectionField) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_uint16(2, 0)
 }
 
 ///|
-pub fn ReflectionField::offset(self : ReflectionField) -> Int {
+pub fn ReflectionField::offset(self : ReflectionField) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_uint16(3, 0)
 }
@@ -349,11 +350,11 @@ pub fn ReflectionField::optional(self : ReflectionField) -> Bool {
 /// A table or struct definition
 pub struct ReflectionObject {
   buf : ByteBuffer
-  pos : Int
+  pos : Int32
 }
 
 ///|
-pub fn ReflectionObject::new(buf : ByteBuffer, pos : Int) -> ReflectionObject {
+pub fn ReflectionObject::new(buf : ByteBuffer, pos : Int32) -> ReflectionObject {
   { buf, pos, }
 }
 
@@ -364,7 +365,7 @@ pub fn ReflectionObject::name(self : ReflectionObject) -> String {
 }
 
 ///|
-pub fn ReflectionObject::fields_length(self : ReflectionObject) -> Int {
+pub fn ReflectionObject::fields_length(self : ReflectionObject) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_vector_length(1)
 }
@@ -372,7 +373,7 @@ pub fn ReflectionObject::fields_length(self : ReflectionObject) -> Int {
 ///|
 pub fn ReflectionObject::fields(
   self : ReflectionObject,
-  index : Int,
+  index : Int32,
 ) -> ReflectionField? {
   let table = Table::new(self.buf, self.pos)
   match table.get_vector_table(1, index) {
@@ -404,13 +405,13 @@ pub fn ReflectionObject::is_struct(self : ReflectionObject) -> Bool {
 }
 
 ///|
-pub fn ReflectionObject::minalign(self : ReflectionObject) -> Int {
+pub fn ReflectionObject::minalign(self : ReflectionObject) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_int32(3, 0)
 }
 
 ///|
-pub fn ReflectionObject::bytesize(self : ReflectionObject) -> Int {
+pub fn ReflectionObject::bytesize(self : ReflectionObject) -> Int32 {
   let table = Table::new(self.buf, self.pos)
   table.get_int32(4, 0)
 }
@@ -441,7 +442,7 @@ pub fn ReflectionSchema::is_valid(self : ReflectionSchema) -> Bool {
 
 ///|
 /// Get the number of objects (tables/structs)
-pub fn ReflectionSchema::objects_length(self : ReflectionSchema) -> Int {
+pub fn ReflectionSchema::objects_length(self : ReflectionSchema) -> Int32 {
   let root = Table::get_root(self.buf)
   root.get_vector_length(0)
 }
@@ -450,7 +451,7 @@ pub fn ReflectionSchema::objects_length(self : ReflectionSchema) -> Int {
 /// Get an object by index
 pub fn ReflectionSchema::objects(
   self : ReflectionSchema,
-  index : Int,
+  index : Int32,
 ) -> ReflectionObject? {
   let root = Table::get_root(self.buf)
   match root.get_vector_table(0, index) {
@@ -477,7 +478,7 @@ pub fn ReflectionSchema::object_by_name(
 
 ///|
 /// Get the number of enums
-pub fn ReflectionSchema::enums_length(self : ReflectionSchema) -> Int {
+pub fn ReflectionSchema::enums_length(self : ReflectionSchema) -> Int32 {
   let root = Table::get_root(self.buf)
   root.get_vector_length(1)
 }
@@ -486,7 +487,7 @@ pub fn ReflectionSchema::enums_length(self : ReflectionSchema) -> Int {
 /// Get an enum by index
 pub fn ReflectionSchema::enums(
   self : ReflectionSchema,
-  index : Int,
+  index : Int32,
 ) -> ReflectionEnum? {
   let root = Table::get_root(self.buf)
   match root.get_vector_table(1, index) {

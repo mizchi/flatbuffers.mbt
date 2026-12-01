@@ -4,20 +4,20 @@
 
 ///|
 /// Size constants for FlatBuffers offset types
-let size_uoffset : Int = 4 // UOffsetT: unsigned 32-bit offset
+let size_uoffset : Int32 = 4 // UOffsetT: unsigned 32-bit offset
 
 ///|
-let size_soffset : Int = 4 // SOffsetT: signed 32-bit offset
+let size_soffset : Int32 = 4 // SOffsetT: signed 32-bit offset
 
 ///|
-let size_voffset : Int = 2 // VOffsetT: unsigned 16-bit vtable offset
+let size_voffset : Int32 = 2 // VOffsetT: unsigned 16-bit vtable offset
 
 ///|
 /// ByteBuffer provides read access to a FlatBuffer binary.
 /// All multi-byte values are stored in little-endian format.
 pub struct ByteBuffer {
   data : FixedArray[Byte]
-  pos : Int
+  pos : Int32
 }
 
 ///|
@@ -34,25 +34,25 @@ pub fn ByteBuffer::from_bytes(bytes : Bytes) -> ByteBuffer {
 
 ///|
 /// Get the underlying data length
-pub fn ByteBuffer::length(self : ByteBuffer) -> Int {
+pub fn ByteBuffer::length(self : ByteBuffer) -> Int32 {
   self.data.length()
 }
 
 ///|
 /// Get a byte at the given offset
-pub fn ByteBuffer::get_byte(self : ByteBuffer, offset : Int) -> Byte {
+pub fn ByteBuffer::get_byte(self : ByteBuffer, offset : Int32) -> Byte {
   self.data[offset]
 }
 
 ///|
 /// Read a UInt8 (unsigned byte) at offset
-pub fn ByteBuffer::read_uint8(self : ByteBuffer, offset : Int) -> Int {
+pub fn ByteBuffer::read_uint8(self : ByteBuffer, offset : Int32) -> Int32 {
   self.data[offset].to_int()
 }
 
 ///|
 /// Read an Int8 (signed byte) at offset
-pub fn ByteBuffer::read_int8(self : ByteBuffer, offset : Int) -> Int {
+pub fn ByteBuffer::read_int8(self : ByteBuffer, offset : Int32) -> Int32 {
   let b = self.data[offset].to_int()
   if b >= 128 {
     b - 256
@@ -63,7 +63,7 @@ pub fn ByteBuffer::read_int8(self : ByteBuffer, offset : Int) -> Int {
 
 ///|
 /// Read a UInt16 (little-endian) at offset
-pub fn ByteBuffer::read_uint16(self : ByteBuffer, offset : Int) -> Int {
+pub fn ByteBuffer::read_uint16(self : ByteBuffer, offset : Int32) -> Int32 {
   let b0 = self.data[offset].to_int()
   let b1 = self.data[offset + 1].to_int()
   b0 | (b1 << 8)
@@ -71,7 +71,7 @@ pub fn ByteBuffer::read_uint16(self : ByteBuffer, offset : Int) -> Int {
 
 ///|
 /// Read an Int16 (little-endian) at offset
-pub fn ByteBuffer::read_int16(self : ByteBuffer, offset : Int) -> Int {
+pub fn ByteBuffer::read_int16(self : ByteBuffer, offset : Int32) -> Int32 {
   let u = self.read_uint16(offset)
   if u >= 32768 {
     u - 65536
@@ -82,7 +82,7 @@ pub fn ByteBuffer::read_int16(self : ByteBuffer, offset : Int) -> Int {
 
 ///|
 /// Read a UInt32 (little-endian) at offset
-pub fn ByteBuffer::read_uint32(self : ByteBuffer, offset : Int) -> UInt {
+pub fn ByteBuffer::read_uint32(self : ByteBuffer, offset : Int32) -> UInt32 {
   let b0 = self.data[offset].to_uint()
   let b1 = self.data[offset + 1].to_uint()
   let b2 = self.data[offset + 2].to_uint()
@@ -92,13 +92,13 @@ pub fn ByteBuffer::read_uint32(self : ByteBuffer, offset : Int) -> UInt {
 
 ///|
 /// Read an Int32 (little-endian) at offset
-pub fn ByteBuffer::read_int32(self : ByteBuffer, offset : Int) -> Int {
+pub fn ByteBuffer::read_int32(self : ByteBuffer, offset : Int32) -> Int32 {
   self.read_uint32(offset).reinterpret_as_int()
 }
 
 ///|
 /// Read a UInt64 (little-endian) at offset
-pub fn ByteBuffer::read_uint64(self : ByteBuffer, offset : Int) -> UInt64 {
+pub fn ByteBuffer::read_uint64(self : ByteBuffer, offset : Int32) -> UInt64 {
   let b0 = self.data[offset].to_uint64()
   let b1 = self.data[offset + 1].to_uint64()
   let b2 = self.data[offset + 2].to_uint64()
@@ -119,27 +119,27 @@ pub fn ByteBuffer::read_uint64(self : ByteBuffer, offset : Int) -> UInt64 {
 
 ///|
 /// Read an Int64 (little-endian) at offset
-pub fn ByteBuffer::read_int64(self : ByteBuffer, offset : Int) -> Int64 {
+pub fn ByteBuffer::read_int64(self : ByteBuffer, offset : Int32) -> Int64 {
   self.read_uint64(offset).reinterpret_as_int64()
 }
 
 ///|
 /// Read a Float32 (little-endian) at offset
-pub fn ByteBuffer::read_float32(self : ByteBuffer, offset : Int) -> Float {
+pub fn ByteBuffer::read_float32(self : ByteBuffer, offset : Int32) -> Float {
   let bits = self.read_uint32(offset)
   Float::reinterpret_from_uint(bits)
 }
 
 ///|
 /// Read a Float64/Double (little-endian) at offset
-pub fn ByteBuffer::read_float64(self : ByteBuffer, offset : Int) -> Double {
+pub fn ByteBuffer::read_float64(self : ByteBuffer, offset : Int32) -> Double {
   let bits = self.read_uint64(offset)
   bits.reinterpret_as_double()
 }
 
 ///|
 /// Read a string at offset (FlatBuffer string format: length + UTF-8 data)
-pub fn ByteBuffer::read_string(self : ByteBuffer, offset : Int) -> String {
+pub fn ByteBuffer::read_string(self : ByteBuffer, offset : Int32) -> String {
   let len = self.read_uint32(offset).reinterpret_as_int()
   let start = offset + size_uoffset
   let bytes = FixedArray::makei(len, fn(i) { self.data[start + i] })
@@ -154,8 +154,8 @@ pub fn ByteBuffer::read_string(self : ByteBuffer, offset : Int) -> String {
 /// Write a UInt8 at offset
 pub fn ByteBuffer::write_uint8(
   self : ByteBuffer,
-  offset : Int,
-  value : Int,
+  offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.data[offset] = value.to_byte()
 }
@@ -164,8 +164,8 @@ pub fn ByteBuffer::write_uint8(
 /// Write an Int8 at offset
 pub fn ByteBuffer::write_int8(
   self : ByteBuffer,
-  offset : Int,
-  value : Int,
+  offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.data[offset] = value.to_byte()
 }
@@ -174,8 +174,8 @@ pub fn ByteBuffer::write_int8(
 /// Write a UInt16 (little-endian) at offset
 pub fn ByteBuffer::write_uint16(
   self : ByteBuffer,
-  offset : Int,
-  value : Int,
+  offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.data[offset] = (value & 0xFF).to_byte()
   self.data[offset + 1] = ((value >> 8) & 0xFF).to_byte()
@@ -185,8 +185,8 @@ pub fn ByteBuffer::write_uint16(
 /// Write an Int16 (little-endian) at offset
 pub fn ByteBuffer::write_int16(
   self : ByteBuffer,
-  offset : Int,
-  value : Int,
+  offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.write_uint16(offset, value)
 }
@@ -195,8 +195,8 @@ pub fn ByteBuffer::write_int16(
 /// Write a UInt32 (little-endian) at offset
 pub fn ByteBuffer::write_uint32(
   self : ByteBuffer,
-  offset : Int,
-  value : UInt,
+  offset : Int32,
+  value : UInt32,
 ) -> Unit {
   self.data[offset] = (value & 0xFFU).to_byte()
   self.data[offset + 1] = ((value >> 8) & 0xFFU).to_byte()
@@ -208,8 +208,8 @@ pub fn ByteBuffer::write_uint32(
 /// Write an Int32 (little-endian) at offset
 pub fn ByteBuffer::write_int32(
   self : ByteBuffer,
-  offset : Int,
-  value : Int,
+  offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.write_uint32(offset, value.reinterpret_as_uint())
 }
@@ -218,7 +218,7 @@ pub fn ByteBuffer::write_int32(
 /// Write a UInt64 (little-endian) at offset
 pub fn ByteBuffer::write_uint64(
   self : ByteBuffer,
-  offset : Int,
+  offset : Int32,
   value : UInt64,
 ) -> Unit {
   for i = 0; i < 8; i = i + 1 {
@@ -230,7 +230,7 @@ pub fn ByteBuffer::write_uint64(
 /// Write an Int64 (little-endian) at offset
 pub fn ByteBuffer::write_int64(
   self : ByteBuffer,
-  offset : Int,
+  offset : Int32,
   value : Int64,
 ) -> Unit {
   self.write_uint64(offset, value.reinterpret_as_uint64())
@@ -240,7 +240,7 @@ pub fn ByteBuffer::write_int64(
 /// Write a Float32 (little-endian) at offset
 pub fn ByteBuffer::write_float32(
   self : ByteBuffer,
-  offset : Int,
+  offset : Int32,
   value : Float,
 ) -> Unit {
   self.write_uint32(offset, value.reinterpret_as_uint())
@@ -250,7 +250,7 @@ pub fn ByteBuffer::write_float32(
 /// Write a Float64/Double (little-endian) at offset
 pub fn ByteBuffer::write_float64(
   self : ByteBuffer,
-  offset : Int,
+  offset : Int32,
   value : Double,
 ) -> Unit {
   self.write_uint64(offset, value.reinterpret_as_uint64())
@@ -260,7 +260,7 @@ pub fn ByteBuffer::write_float64(
 /// Write a Bool at offset
 pub fn ByteBuffer::write_bool(
   self : ByteBuffer,
-  offset : Int,
+  offset : Int32,
   value : Bool,
 ) -> Unit {
   self.data[offset] = if value { b'\x01' } else { b'\x00' }
@@ -268,7 +268,7 @@ pub fn ByteBuffer::write_bool(
 
 ///|
 /// Get the root table offset from the buffer start
-pub fn ByteBuffer::get_root_offset(self : ByteBuffer) -> Int {
+pub fn ByteBuffer::get_root_offset(self : ByteBuffer) -> Int32 {
   self.read_uint32(0).reinterpret_as_int()
 }
 
@@ -277,20 +277,20 @@ pub fn ByteBuffer::get_root_offset(self : ByteBuffer) -> Int {
 /// Data is written backwards from the end of the buffer.
 pub struct Builder {
   mut buf : FixedArray[Byte]
-  mut head : Int // Current write position (from end)
-  mut minalign : Int // Minimum alignment encountered
-  mut vtable : Array[Int] // Current vtable being built
-  mut object_start : Int // Start of current object
-  vtables : Array[Int] // All finished vtables for deduplication
+  mut head : Int32 // Current write position (from end)
+  mut minalign : Int32 // Minimum alignment encountered
+  mut vtable : Array[Int32] // Current vtable being built
+  mut object_start : Int32 // Start of current object
+  vtables : Array[Int32] // All finished vtables for deduplication
   mut nested : Bool // Whether we're in a nested object
   mut finished : Bool // Whether buffer is finished
   mut force_defaults : Bool // Whether to serialize default values
-  string_cache : Map[String, Int] // Cache for shared strings
+  string_cache : Map[String, Int32] // Cache for shared strings
 }
 
 ///|
 /// Create a new Builder with initial capacity
-pub fn Builder::new(initial_size? : Int = 256) -> Builder {
+pub fn Builder::new(initial_size~ : Int32 = 256) -> Builder {
   {
     buf: FixedArray::make(initial_size, b'\x00'),
     head: initial_size,
@@ -321,13 +321,13 @@ pub fn Builder::get_force_defaults(self : Builder) -> Bool {
 
 ///|
 /// Get current offset from the end of the buffer
-pub fn Builder::offset(self : Builder) -> Int {
+pub fn Builder::offset(self : Builder) -> Int32 {
   self.buf.length() - self.head
 }
 
 ///|
 /// Grow the buffer if necessary to accommodate additional bytes
-fn Builder::grow(self : Builder, additional : Int) -> Unit {
+fn Builder::grow(self : Builder, additional : Int32) -> Unit {
   let needed = self.offset() + additional
   if self.buf.length() < needed {
     let new_size = @cmp.maximum(self.buf.length() * 2, needed)
@@ -345,7 +345,7 @@ fn Builder::grow(self : Builder, additional : Int) -> Unit {
 
 ///|
 /// Pad the buffer with zeros for alignment
-fn Builder::pad(self : Builder, n : Int) -> Unit {
+fn Builder::pad(self : Builder, n : Int32) -> Unit {
   for i = 0; i < n; i = i + 1 {
     self.head = self.head - 1
     self.buf[self.head] = b'\x00'
@@ -354,7 +354,7 @@ fn Builder::pad(self : Builder, n : Int) -> Unit {
 
 ///|
 /// Prepare to write data with alignment
-pub fn Builder::prep(self : Builder, size : Int, additional : Int) -> Unit {
+pub fn Builder::prep(self : Builder, size : Int32, additional : Int32) -> Unit {
   if size > self.minalign {
     self.minalign = size
   }
@@ -376,21 +376,21 @@ pub fn Builder::write_byte(self : Builder, val : Byte) -> Unit {
 
 ///|
 /// Write a UInt8
-pub fn Builder::write_uint8(self : Builder, val : Int) -> Unit {
+pub fn Builder::write_uint8(self : Builder, val : Int32) -> Unit {
   self.prep(1, 0)
   self.write_byte(val.to_byte())
 }
 
 ///|
 /// Write an Int8
-pub fn Builder::write_int8(self : Builder, val : Int) -> Unit {
+pub fn Builder::write_int8(self : Builder, val : Int32) -> Unit {
   self.prep(1, 0)
   self.write_byte(val.to_byte())
 }
 
 ///|
 /// Write a UInt16 (little-endian)
-pub fn Builder::write_uint16(self : Builder, val : Int) -> Unit {
+pub fn Builder::write_uint16(self : Builder, val : Int32) -> Unit {
   self.prep(2, 0)
   self.head = self.head - 2
   self.buf.unsafe_write_uint16_le(self.head, val.to_uint16())
@@ -398,13 +398,13 @@ pub fn Builder::write_uint16(self : Builder, val : Int) -> Unit {
 
 ///|
 /// Write an Int16 (little-endian)
-pub fn Builder::write_int16(self : Builder, val : Int) -> Unit {
+pub fn Builder::write_int16(self : Builder, val : Int32) -> Unit {
   self.write_uint16(val)
 }
 
 ///|
 /// Write a UInt32 (little-endian)
-pub fn Builder::write_uint32(self : Builder, val : UInt) -> Unit {
+pub fn Builder::write_uint32(self : Builder, val : UInt32) -> Unit {
   self.prep(4, 0)
   self.head = self.head - 4
   self.buf.unsafe_write_uint32_le(self.head, val)
@@ -412,7 +412,7 @@ pub fn Builder::write_uint32(self : Builder, val : UInt) -> Unit {
 
 ///|
 /// Write an Int32 (little-endian)
-pub fn Builder::write_int32(self : Builder, val : Int) -> Unit {
+pub fn Builder::write_int32(self : Builder, val : Int32) -> Unit {
   self.write_uint32(val.reinterpret_as_uint())
 }
 
@@ -455,42 +455,42 @@ pub fn Builder::place_bool(self : Builder, val : Bool) -> Unit {
 
 ///|
 /// Place an Int8 at current position (for struct building)
-pub fn Builder::place_int8(self : Builder, val : Int) -> Unit {
+pub fn Builder::place_int8(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 1
   self.buf[self.head] = val.to_byte()
 }
 
 ///|
 /// Place a UInt8 at current position (for struct building)
-pub fn Builder::place_uint8(self : Builder, val : Int) -> Unit {
+pub fn Builder::place_uint8(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 1
   self.buf[self.head] = val.to_byte()
 }
 
 ///|
 /// Place an Int16 at current position (for struct building)
-pub fn Builder::place_int16(self : Builder, val : Int) -> Unit {
+pub fn Builder::place_int16(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 2
   self.buf.unsafe_write_uint16_le(self.head, val.to_uint16())
 }
 
 ///|
 /// Place a UInt16 at current position (for struct building)
-pub fn Builder::place_uint16(self : Builder, val : Int) -> Unit {
+pub fn Builder::place_uint16(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 2
   self.buf.unsafe_write_uint16_le(self.head, val.to_uint16())
 }
 
 ///|
 /// Place an Int32 at current position (for struct building)
-pub fn Builder::place_int32(self : Builder, val : Int) -> Unit {
+pub fn Builder::place_int32(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 4
   self.buf.unsafe_write_uint32_le(self.head, val.reinterpret_as_uint())
 }
 
 ///|
 /// Place a UInt32 at current position (for struct building)
-pub fn Builder::place_uint32(self : Builder, val : UInt) -> Unit {
+pub fn Builder::place_uint32(self : Builder, val : UInt32) -> Unit {
   self.head = self.head - 4
   self.buf.unsafe_write_uint32_le(self.head, val)
 }
@@ -525,7 +525,7 @@ pub fn Builder::place_float64(self : Builder, val : Double) -> Unit {
 
 ///|
 /// Create a string in the buffer
-pub fn Builder::create_string(self : Builder, s : String) -> Int {
+pub fn Builder::create_string(self : Builder, s : String) -> Int32 {
   let bytes = @utf8.encode(s[:])
   let len = bytes.length()
   // Prepare space for: length (4 bytes) + string data + null terminator
@@ -546,7 +546,7 @@ pub fn Builder::create_string(self : Builder, s : String) -> Int {
 /// Create a shared string in the buffer.
 /// If the same string was already created, returns the existing offset.
 /// This reduces buffer size when the same string appears multiple times.
-pub fn Builder::create_shared_string(self : Builder, s : String) -> Int {
+pub fn Builder::create_shared_string(self : Builder, s : String) -> Int32 {
   // Check cache first
   match self.string_cache.get(s) {
     Some(offset) => offset
@@ -570,7 +570,7 @@ pub fn Builder::clear_string_cache(self : Builder) -> Unit {
 pub fn Builder::create_byte_vector(
   self : Builder,
   data : FixedArray[Byte],
-) -> Int {
+) -> Int32 {
   let len = data.length()
   self.prep(size_uoffset, len)
   // Write bytes backwards
@@ -586,9 +586,9 @@ pub fn Builder::create_byte_vector(
 /// Start building a new vector
 pub fn Builder::start_vector(
   self : Builder,
-  elem_size : Int,
-  num_elems : Int,
-  alignment : Int,
+  elem_size : Int32,
+  num_elems : Int32,
+  alignment : Int32,
 ) -> Unit {
   self.prep(size_uoffset, elem_size * num_elems)
   self.prep(alignment, elem_size * num_elems)
@@ -596,14 +596,14 @@ pub fn Builder::start_vector(
 
 ///|
 /// End building a vector
-pub fn Builder::end_vector(self : Builder, num_elems : Int) -> Int {
+pub fn Builder::end_vector(self : Builder, num_elems : Int32) -> Int32 {
   self.write_uint32(num_elems.reinterpret_as_uint())
   self.offset()
 }
 
 ///|
 /// Start building a new table/object
-pub fn Builder::start_object(self : Builder, num_fields : Int) -> Unit {
+pub fn Builder::start_object(self : Builder, num_fields : Int32) -> Unit {
   guard not(self.nested)
   self.nested = true
   self.vtable = Array::make(num_fields, 0)
@@ -612,7 +612,7 @@ pub fn Builder::start_object(self : Builder, num_fields : Int) -> Unit {
 
 ///|
 /// Record a field slot
-pub fn Builder::slot(self : Builder, slot_num : Int) -> Unit {
+pub fn Builder::slot(self : Builder, slot_num : Int32) -> Unit {
   self.vtable[slot_num] = self.offset()
 }
 
@@ -620,7 +620,7 @@ pub fn Builder::slot(self : Builder, slot_num : Int) -> Unit {
 /// Add a boolean field
 pub fn Builder::add_bool(
   self : Builder,
-  slot_num : Int,
+  slot_num : Int32,
   val : Bool,
   default : Bool,
 ) -> Unit {
@@ -634,9 +634,9 @@ pub fn Builder::add_bool(
 /// Add a UInt8 field
 pub fn Builder::add_uint8(
   self : Builder,
-  slot_num : Int,
-  val : Int,
-  default : Int,
+  slot_num : Int32,
+  val : Int32,
+  default : Int32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_uint8(val)
@@ -648,9 +648,9 @@ pub fn Builder::add_uint8(
 /// Add an Int8 field
 pub fn Builder::add_int8(
   self : Builder,
-  slot_num : Int,
-  val : Int,
-  default : Int,
+  slot_num : Int32,
+  val : Int32,
+  default : Int32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_int8(val)
@@ -662,9 +662,9 @@ pub fn Builder::add_int8(
 /// Add a UInt16 field
 pub fn Builder::add_uint16(
   self : Builder,
-  slot_num : Int,
-  val : Int,
-  default : Int,
+  slot_num : Int32,
+  val : Int32,
+  default : Int32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_uint16(val)
@@ -676,9 +676,9 @@ pub fn Builder::add_uint16(
 /// Add an Int16 field
 pub fn Builder::add_int16(
   self : Builder,
-  slot_num : Int,
-  val : Int,
-  default : Int,
+  slot_num : Int32,
+  val : Int32,
+  default : Int32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_int16(val)
@@ -690,9 +690,9 @@ pub fn Builder::add_int16(
 /// Add a UInt32 field
 pub fn Builder::add_uint32(
   self : Builder,
-  slot_num : Int,
-  val : UInt,
-  default : UInt,
+  slot_num : Int32,
+  val : UInt32,
+  default : UInt32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_uint32(val)
@@ -704,9 +704,9 @@ pub fn Builder::add_uint32(
 /// Add an Int32 field
 pub fn Builder::add_int32(
   self : Builder,
-  slot_num : Int,
-  val : Int,
-  default : Int,
+  slot_num : Int32,
+  val : Int32,
+  default : Int32,
 ) -> Unit {
   if self.force_defaults || val != default {
     self.write_int32(val)
@@ -718,7 +718,7 @@ pub fn Builder::add_int32(
 /// Add a UInt64 field
 pub fn Builder::add_uint64(
   self : Builder,
-  slot_num : Int,
+  slot_num : Int32,
   val : UInt64,
   default : UInt64,
 ) -> Unit {
@@ -732,7 +732,7 @@ pub fn Builder::add_uint64(
 /// Add an Int64 field
 pub fn Builder::add_int64(
   self : Builder,
-  slot_num : Int,
+  slot_num : Int32,
   val : Int64,
   default : Int64,
 ) -> Unit {
@@ -746,7 +746,7 @@ pub fn Builder::add_int64(
 /// Add a Float32 field
 pub fn Builder::add_float32(
   self : Builder,
-  slot_num : Int,
+  slot_num : Int32,
   val : Float,
   default : Float,
 ) -> Unit {
@@ -760,7 +760,7 @@ pub fn Builder::add_float32(
 /// Add a Float64 field
 pub fn Builder::add_float64(
   self : Builder,
-  slot_num : Int,
+  slot_num : Int32,
   val : Double,
   default : Double,
 ) -> Unit {
@@ -772,7 +772,11 @@ pub fn Builder::add_float64(
 
 ///|
 /// Add an offset field (for strings, vectors, tables)
-pub fn Builder::add_offset(self : Builder, slot_num : Int, val : Int) -> Unit {
+pub fn Builder::add_offset(
+  self : Builder,
+  slot_num : Int32,
+  val : Int32,
+) -> Unit {
   if val != 0 {
     self.prep(size_uoffset, 0)
     let relative_offset = self.offset() - val + size_uoffset
@@ -787,7 +791,11 @@ pub fn Builder::add_offset(self : Builder, slot_num : Int, val : Int) -> Unit {
 
 ///|
 /// Add a struct inline (structs are stored inline, not as offsets)
-pub fn Builder::add_struct(self : Builder, slot_num : Int, val : Int) -> Unit {
+pub fn Builder::add_struct(
+  self : Builder,
+  slot_num : Int32,
+  val : Int32,
+) -> Unit {
   if val != 0 {
     self.slot(slot_num)
   }
@@ -795,7 +803,7 @@ pub fn Builder::add_struct(self : Builder, slot_num : Int, val : Int) -> Unit {
 
 ///|
 /// End building a table and return its offset
-pub fn Builder::end_object(self : Builder) -> Int {
+pub fn Builder::end_object(self : Builder) -> Int32 {
   guard self.nested
   // Write placeholder for vtable offset (soffset, 4 bytes)
   self.write_int32(0)
@@ -870,7 +878,7 @@ pub fn Builder::end_object(self : Builder) -> Int {
 
 ///|
 /// Finish building the buffer with root table
-pub fn Builder::finish(self : Builder, root_table : Int) -> Unit {
+pub fn Builder::finish(self : Builder, root_table : Int32) -> Unit {
   self.prep(self.minalign, size_uoffset)
   let relative_offset = self.offset() - root_table + size_uoffset
   self.head = self.head - size_uoffset
@@ -903,12 +911,12 @@ pub fn Builder::to_fixed_array(self : Builder) -> FixedArray[Byte] {
 /// It handles vtable lookups and field access.
 pub struct Table {
   buf : ByteBuffer
-  pos : Int // Position of this table in the buffer
+  pos : Int32 // Position of this table in the buffer
 }
 
 ///|
 /// Create a Table from a ByteBuffer at the given position
-pub fn Table::new(buf : ByteBuffer, pos : Int) -> Table {
+pub fn Table::new(buf : ByteBuffer, pos : Int32) -> Table {
   { buf, pos, }
 }
 
@@ -921,7 +929,7 @@ pub fn Table::get_root(buf : ByteBuffer) -> Table {
 
 ///|
 /// Get the vtable offset for a field
-pub fn Table::vtable_offset(self : Table, field : Int) -> Int {
+pub fn Table::vtable_offset(self : Table, field : Int32) -> Int32 {
   let vtable_offset = self.pos - self.buf.read_int32(self.pos) // vtable is at pos - soffset
   let vtable_size = self.buf.read_uint16(vtable_offset)
   if field < vtable_size {
@@ -933,13 +941,17 @@ pub fn Table::vtable_offset(self : Table, field : Int) -> Int {
 
 ///|
 /// Check if a field is present
-pub fn Table::has_field(self : Table, field_slot : Int) -> Bool {
+pub fn Table::has_field(self : Table, field_slot : Int32) -> Bool {
   self.vtable_offset(size_voffset * (2 + field_slot)) != 0
 }
 
 ///|
 /// Get a boolean field
-pub fn Table::get_bool(self : Table, field_slot : Int, default : Bool) -> Bool {
+pub fn Table::get_bool(
+  self : Table,
+  field_slot : Int32,
+  default : Bool,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_uint8(self.pos + offset) != 0
@@ -950,7 +962,11 @@ pub fn Table::get_bool(self : Table, field_slot : Int, default : Bool) -> Bool {
 
 ///|
 /// Get a UInt8 field
-pub fn Table::get_uint8(self : Table, field_slot : Int, default : Int) -> Int {
+pub fn Table::get_uint8(
+  self : Table,
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_uint8(self.pos + offset)
@@ -961,7 +977,11 @@ pub fn Table::get_uint8(self : Table, field_slot : Int, default : Int) -> Int {
 
 ///|
 /// Get an Int8 field
-pub fn Table::get_int8(self : Table, field_slot : Int, default : Int) -> Int {
+pub fn Table::get_int8(
+  self : Table,
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_int8(self.pos + offset)
@@ -972,7 +992,11 @@ pub fn Table::get_int8(self : Table, field_slot : Int, default : Int) -> Int {
 
 ///|
 /// Get a UInt16 field
-pub fn Table::get_uint16(self : Table, field_slot : Int, default : Int) -> Int {
+pub fn Table::get_uint16(
+  self : Table,
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_uint16(self.pos + offset)
@@ -983,7 +1007,11 @@ pub fn Table::get_uint16(self : Table, field_slot : Int, default : Int) -> Int {
 
 ///|
 /// Get an Int16 field
-pub fn Table::get_int16(self : Table, field_slot : Int, default : Int) -> Int {
+pub fn Table::get_int16(
+  self : Table,
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_int16(self.pos + offset)
@@ -996,9 +1024,9 @@ pub fn Table::get_int16(self : Table, field_slot : Int, default : Int) -> Int {
 /// Get a UInt32 field
 pub fn Table::get_uint32(
   self : Table,
-  field_slot : Int,
-  default : UInt,
-) -> UInt {
+  field_slot : Int32,
+  default : UInt32,
+) -> UInt32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_uint32(self.pos + offset)
@@ -1009,7 +1037,11 @@ pub fn Table::get_uint32(
 
 ///|
 /// Get an Int32 field
-pub fn Table::get_int32(self : Table, field_slot : Int, default : Int) -> Int {
+pub fn Table::get_int32(
+  self : Table,
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.read_int32(self.pos + offset)
@@ -1022,7 +1054,7 @@ pub fn Table::get_int32(self : Table, field_slot : Int, default : Int) -> Int {
 /// Get a UInt64 field
 pub fn Table::get_uint64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   default : UInt64,
 ) -> UInt64 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1037,7 +1069,7 @@ pub fn Table::get_uint64(
 /// Get an Int64 field
 pub fn Table::get_int64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   default : Int64,
 ) -> Int64 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1052,7 +1084,7 @@ pub fn Table::get_int64(
 /// Get a Float32 field
 pub fn Table::get_float32(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   default : Float,
 ) -> Float {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1067,7 +1099,7 @@ pub fn Table::get_float32(
 /// Get a Float64 field
 pub fn Table::get_float64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   default : Double,
 ) -> Double {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1082,7 +1114,7 @@ pub fn Table::get_float64(
 /// Get a string field
 pub fn Table::get_string(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   default : String,
 ) -> String {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1101,7 +1133,7 @@ pub fn Table::get_string(
 
 ///|
 /// Get an optional boolean field (returns None if not present)
-pub fn Table::get_bool_optional(self : Table, field_slot : Int) -> Bool? {
+pub fn Table::get_bool_optional(self : Table, field_slot : Int32) -> Bool? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_uint8(self.pos + offset) != 0)
@@ -1112,7 +1144,7 @@ pub fn Table::get_bool_optional(self : Table, field_slot : Int) -> Bool? {
 
 ///|
 /// Get an optional UInt8 field
-pub fn Table::get_uint8_optional(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_uint8_optional(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_uint8(self.pos + offset))
@@ -1123,7 +1155,7 @@ pub fn Table::get_uint8_optional(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get an optional Int8 field
-pub fn Table::get_int8_optional(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_int8_optional(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_int8(self.pos + offset))
@@ -1134,7 +1166,7 @@ pub fn Table::get_int8_optional(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get an optional UInt16 field
-pub fn Table::get_uint16_optional(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_uint16_optional(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_uint16(self.pos + offset))
@@ -1145,7 +1177,7 @@ pub fn Table::get_uint16_optional(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get an optional Int16 field
-pub fn Table::get_int16_optional(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_int16_optional(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_int16(self.pos + offset))
@@ -1156,7 +1188,7 @@ pub fn Table::get_int16_optional(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get an optional UInt32 field
-pub fn Table::get_uint32_optional(self : Table, field_slot : Int) -> UInt? {
+pub fn Table::get_uint32_optional(self : Table, field_slot : Int32) -> UInt32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_uint32(self.pos + offset))
@@ -1167,7 +1199,7 @@ pub fn Table::get_uint32_optional(self : Table, field_slot : Int) -> UInt? {
 
 ///|
 /// Get an optional Int32 field
-pub fn Table::get_int32_optional(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_int32_optional(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_int32(self.pos + offset))
@@ -1178,7 +1210,7 @@ pub fn Table::get_int32_optional(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get an optional UInt64 field
-pub fn Table::get_uint64_optional(self : Table, field_slot : Int) -> UInt64? {
+pub fn Table::get_uint64_optional(self : Table, field_slot : Int32) -> UInt64? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_uint64(self.pos + offset))
@@ -1189,7 +1221,7 @@ pub fn Table::get_uint64_optional(self : Table, field_slot : Int) -> UInt64? {
 
 ///|
 /// Get an optional Int64 field
-pub fn Table::get_int64_optional(self : Table, field_slot : Int) -> Int64? {
+pub fn Table::get_int64_optional(self : Table, field_slot : Int32) -> Int64? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_int64(self.pos + offset))
@@ -1200,7 +1232,7 @@ pub fn Table::get_int64_optional(self : Table, field_slot : Int) -> Int64? {
 
 ///|
 /// Get an optional Float32 field
-pub fn Table::get_float32_optional(self : Table, field_slot : Int) -> Float? {
+pub fn Table::get_float32_optional(self : Table, field_slot : Int32) -> Float? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_float32(self.pos + offset))
@@ -1211,7 +1243,7 @@ pub fn Table::get_float32_optional(self : Table, field_slot : Int) -> Float? {
 
 ///|
 /// Get an optional Float64 field
-pub fn Table::get_float64_optional(self : Table, field_slot : Int) -> Double? {
+pub fn Table::get_float64_optional(self : Table, field_slot : Int32) -> Double? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.buf.read_float64(self.pos + offset))
@@ -1222,7 +1254,7 @@ pub fn Table::get_float64_optional(self : Table, field_slot : Int) -> Double? {
 
 ///|
 /// Get an optional string field
-pub fn Table::get_string_optional(self : Table, field_slot : Int) -> String? {
+pub fn Table::get_string_optional(self : Table, field_slot : Int32) -> String? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     let string_offset = self.pos + offset
@@ -1235,7 +1267,7 @@ pub fn Table::get_string_optional(self : Table, field_slot : Int) -> String? {
 
 ///|
 /// Get the offset to a nested table field
-pub fn Table::get_table_offset(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_table_offset(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     let table_offset = self.pos + offset
@@ -1248,7 +1280,7 @@ pub fn Table::get_table_offset(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get a nested table field
-pub fn Table::get_table(self : Table, field_slot : Int) -> Table? {
+pub fn Table::get_table(self : Table, field_slot : Int32) -> Table? {
   match self.get_table_offset(field_slot) {
     Some(offset) => Some(Table::new(self.buf, offset))
     None => None
@@ -1257,7 +1289,7 @@ pub fn Table::get_table(self : Table, field_slot : Int) -> Table? {
 
 ///|
 /// Get a struct field (returns the position in buffer where struct data starts)
-pub fn Table::get_struct(self : Table, field_slot : Int) -> Int? {
+pub fn Table::get_struct(self : Table, field_slot : Int32) -> Int32? {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     Some(self.pos + offset)
@@ -1268,7 +1300,7 @@ pub fn Table::get_struct(self : Table, field_slot : Int) -> Int? {
 
 ///|
 /// Get the vector length for a vector field
-pub fn Table::get_vector_length(self : Table, field_slot : Int) -> Int {
+pub fn Table::get_vector_length(self : Table, field_slot : Int32) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     let vec_offset = self.pos + offset
@@ -1281,7 +1313,7 @@ pub fn Table::get_vector_length(self : Table, field_slot : Int) -> Int {
 
 ///|
 /// Get the start of vector data
-pub fn Table::get_vector_start(self : Table, field_slot : Int) -> Int {
+pub fn Table::get_vector_start(self : Table, field_slot : Int32) -> Int32 {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     let vec_offset = self.pos + offset
@@ -1296,9 +1328,9 @@ pub fn Table::get_vector_start(self : Table, field_slot : Int) -> Int {
 /// Get an Int32 element from a vector
 pub fn Table::get_vector_int32(
   self : Table,
-  field_slot : Int,
-  index : Int,
-) -> Int {
+  field_slot : Int32,
+  index : Int32,
+) -> Int32 {
   let start = self.get_vector_start(field_slot)
   if start != 0 {
     self.buf.read_int32(start + index * 4)
@@ -1311,8 +1343,8 @@ pub fn Table::get_vector_int32(
 /// Get a string element from a vector of strings
 pub fn Table::get_vector_string(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
 ) -> String {
   let start = self.get_vector_start(field_slot)
   if start != 0 {
@@ -1328,8 +1360,8 @@ pub fn Table::get_vector_string(
 /// Get a table element from a vector of tables
 pub fn Table::get_vector_table(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
 ) -> Table? {
   let start = self.get_vector_start(field_slot)
   if start != 0 {
@@ -1345,8 +1377,8 @@ pub fn Table::get_vector_table(
 /// Get a byte element from a vector
 pub fn Table::get_vector_byte(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
 ) -> Byte {
   let start = self.get_vector_start(field_slot)
   if start != 0 {
@@ -1360,8 +1392,8 @@ pub fn Table::get_vector_byte(
 /// Get a float64 element from a vector
 pub fn Table::get_vector_float64(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
 ) -> Double {
   let start = self.get_vector_start(field_slot)
   if start != 0 {
@@ -1377,7 +1409,10 @@ pub fn Table::get_vector_float64(
 
 ///|
 /// Create a vector of Int32 values
-pub fn Builder::create_int32_vector(self : Builder, data : Array[Int]) -> Int {
+pub fn Builder::create_int32_vector(
+  self : Builder,
+  data : Array[Int32],
+) -> Int32 {
   let len = data.length()
   self.start_vector(4, len, 4)
   // Write elements backwards
@@ -1390,7 +1425,10 @@ pub fn Builder::create_int32_vector(self : Builder, data : Array[Int]) -> Int {
 
 ///|
 /// Create a vector of Int64 values
-pub fn Builder::create_int64_vector(self : Builder, data : Array[Int64]) -> Int {
+pub fn Builder::create_int64_vector(
+  self : Builder,
+  data : Array[Int64],
+) -> Int32 {
   let len = data.length()
   self.start_vector(8, len, 8)
   for i = len - 1; i >= 0; i = i - 1 {
@@ -1405,7 +1443,7 @@ pub fn Builder::create_int64_vector(self : Builder, data : Array[Int64]) -> Int 
 pub fn Builder::create_float64_vector(
   self : Builder,
   data : Array[Double],
-) -> Int {
+) -> Int32 {
   let len = data.length()
   self.start_vector(8, len, 8)
   for i = len - 1; i >= 0; i = i - 1 {
@@ -1417,7 +1455,7 @@ pub fn Builder::create_float64_vector(
 
 ///|
 /// Create a vector of Bool values
-pub fn Builder::create_bool_vector(self : Builder, data : Array[Bool]) -> Int {
+pub fn Builder::create_bool_vector(self : Builder, data : Array[Bool]) -> Int32 {
   let len = data.length()
   self.start_vector(1, len, 1)
   for i = len - 1; i >= 0; i = i - 1 {
@@ -1430,8 +1468,8 @@ pub fn Builder::create_bool_vector(self : Builder, data : Array[Bool]) -> Int {
 /// Create a vector of offsets (for tables/strings that were already created)
 pub fn Builder::create_offset_vector(
   self : Builder,
-  offsets : Array[Int],
-) -> Int {
+  offsets : Array[Int32],
+) -> Int32 {
   let len = offsets.length()
   self.start_vector(size_uoffset, len, size_uoffset)
   // Write offsets backwards, converting to relative offsets
@@ -1452,9 +1490,9 @@ pub fn Builder::create_offset_vector(
 pub fn Builder::create_string_vector(
   self : Builder,
   strings : Array[String],
-) -> Int {
+) -> Int32 {
   // First create all strings
-  let offsets : Array[Int] = Array::make(strings.length(), 0)
+  let offsets : Array[Int32] = Array::make(strings.length(), 0)
   for i = strings.length() - 1; i >= 0; i = i - 1 {
     offsets[i] = self.create_string(strings[i])
   }
@@ -1468,7 +1506,11 @@ pub fn Builder::create_string_vector(
 
 ///|
 /// Prepare to write a struct with the given size and alignment
-pub fn Builder::prep_struct(self : Builder, size : Int, alignment : Int) -> Int {
+pub fn Builder::prep_struct(
+  self : Builder,
+  size : Int32,
+  alignment : Int32,
+) -> Int32 {
   self.prep(alignment, size)
   self.offset()
 }
@@ -1489,21 +1531,21 @@ pub fn Builder::struct_add_double(self : Builder, val : Double) -> Unit {
 
 ///|
 /// Write a struct's int8 field
-pub fn Builder::struct_add_int8(self : Builder, val : Int) -> Unit {
+pub fn Builder::struct_add_int8(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 1
   self.buf[self.head] = val.to_byte()
 }
 
 ///|
 /// Write a struct's int16 field
-pub fn Builder::struct_add_int16(self : Builder, val : Int) -> Unit {
+pub fn Builder::struct_add_int16(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 2
   self.buf.unsafe_write_uint16_le(self.head, val.to_uint16())
 }
 
 ///|
 /// Write a struct's int32 field
-pub fn Builder::struct_add_int32(self : Builder, val : Int) -> Unit {
+pub fn Builder::struct_add_int32(self : Builder, val : Int32) -> Unit {
   self.head = self.head - 4
   self.buf.unsafe_write_uint32_le(self.head, val.reinterpret_as_uint())
 }
@@ -1517,7 +1559,7 @@ pub fn Builder::struct_add_int64(self : Builder, val : Int64) -> Unit {
 
 ///|
 /// Pad struct to alignment
-pub fn Builder::struct_pad(self : Builder, bytes : Int) -> Unit {
+pub fn Builder::struct_pad(self : Builder, bytes : Int32) -> Unit {
   self.pad(bytes)
 }
 
@@ -1527,13 +1569,13 @@ pub fn Builder::struct_pad(self : Builder, bytes : Int) -> Unit {
 
 ///|
 /// File identifier size (always 4 bytes)
-let file_identifier_size : Int = 4
+let file_identifier_size : Int32 = 4
 
 ///|
 /// Finish building the buffer with a file identifier
 pub fn Builder::finish_with_identifier(
   self : Builder,
-  root_table : Int,
+  root_table : Int32,
   identifier : String,
 ) -> Unit {
   self.prep(self.minalign, size_uoffset + file_identifier_size)
@@ -1594,7 +1636,10 @@ pub fn ByteBuffer::get_identifier(self : ByteBuffer) -> String {
 
 ///|
 /// Finish building the buffer with a size prefix
-pub fn Builder::finish_size_prefixed(self : Builder, root_table : Int) -> Unit {
+pub fn Builder::finish_size_prefixed(
+  self : Builder,
+  root_table : Int32,
+) -> Unit {
   // First finish normally
   self.prep(self.minalign, size_uoffset)
   let relative_offset = self.offset() - root_table + size_uoffset
@@ -1675,10 +1720,10 @@ pub fn Builder::reset(self : Builder) -> Unit {
 /// table_offset: offset to the table returned by end_object
 pub fn Builder::add_union(
   self : Builder,
-  type_slot : Int,
-  type_value : Int,
-  value_slot : Int,
-  table_offset : Int,
+  type_slot : Int32,
+  type_value : Int32,
+  value_slot : Int32,
+  table_offset : Int32,
 ) -> Unit {
   // Only add if type is not NONE (0)
   if type_value != 0 {
@@ -1689,14 +1734,14 @@ pub fn Builder::add_union(
 
 ///|
 /// Get the union type from a table
-pub fn Table::get_union_type(self : Table, type_slot : Int) -> Int {
+pub fn Table::get_union_type(self : Table, type_slot : Int32) -> Int32 {
   self.get_uint8(type_slot, 0)
 }
 
 ///|
 /// Get a union table from the value slot
 /// Returns None if the union type is NONE (0) or offset is invalid
-pub fn Table::get_union_table(self : Table, value_slot : Int) -> Table? {
+pub fn Table::get_union_table(self : Table, value_slot : Int32) -> Table? {
   let offset = self.vtable_offset(size_voffset * (2 + value_slot))
   if offset == 0 {
     return None
@@ -1712,7 +1757,11 @@ pub fn Table::get_union_table(self : Table, value_slot : Int) -> Table? {
 ///|
 /// Mutate a boolean field in-place
 /// Returns true if the field exists and was mutated
-pub fn Table::mutate_bool(self : Table, field_slot : Int, value : Bool) -> Bool {
+pub fn Table::mutate_bool(
+  self : Table,
+  field_slot : Int32,
+  value : Bool,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.write_bool(self.pos + offset, value)
@@ -1724,7 +1773,11 @@ pub fn Table::mutate_bool(self : Table, field_slot : Int, value : Bool) -> Bool 
 
 ///|
 /// Mutate a UInt8 field in-place
-pub fn Table::mutate_uint8(self : Table, field_slot : Int, value : Int) -> Bool {
+pub fn Table::mutate_uint8(
+  self : Table,
+  field_slot : Int32,
+  value : Int32,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.write_uint8(self.pos + offset, value)
@@ -1736,7 +1789,11 @@ pub fn Table::mutate_uint8(self : Table, field_slot : Int, value : Int) -> Bool 
 
 ///|
 /// Mutate an Int8 field in-place
-pub fn Table::mutate_int8(self : Table, field_slot : Int, value : Int) -> Bool {
+pub fn Table::mutate_int8(
+  self : Table,
+  field_slot : Int32,
+  value : Int32,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.write_int8(self.pos + offset, value)
@@ -1750,8 +1807,8 @@ pub fn Table::mutate_int8(self : Table, field_slot : Int, value : Int) -> Bool {
 /// Mutate a UInt16 field in-place
 pub fn Table::mutate_uint16(
   self : Table,
-  field_slot : Int,
-  value : Int,
+  field_slot : Int32,
+  value : Int32,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
@@ -1764,7 +1821,11 @@ pub fn Table::mutate_uint16(
 
 ///|
 /// Mutate an Int16 field in-place
-pub fn Table::mutate_int16(self : Table, field_slot : Int, value : Int) -> Bool {
+pub fn Table::mutate_int16(
+  self : Table,
+  field_slot : Int32,
+  value : Int32,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.write_int16(self.pos + offset, value)
@@ -1778,8 +1839,8 @@ pub fn Table::mutate_int16(self : Table, field_slot : Int, value : Int) -> Bool 
 /// Mutate a UInt32 field in-place
 pub fn Table::mutate_uint32(
   self : Table,
-  field_slot : Int,
-  value : UInt,
+  field_slot : Int32,
+  value : UInt32,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
@@ -1792,7 +1853,11 @@ pub fn Table::mutate_uint32(
 
 ///|
 /// Mutate an Int32 field in-place
-pub fn Table::mutate_int32(self : Table, field_slot : Int, value : Int) -> Bool {
+pub fn Table::mutate_int32(
+  self : Table,
+  field_slot : Int32,
+  value : Int32,
+) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if offset != 0 {
     self.buf.write_int32(self.pos + offset, value)
@@ -1806,7 +1871,7 @@ pub fn Table::mutate_int32(self : Table, field_slot : Int, value : Int) -> Bool 
 /// Mutate a UInt64 field in-place
 pub fn Table::mutate_uint64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   value : UInt64,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1822,7 +1887,7 @@ pub fn Table::mutate_uint64(
 /// Mutate an Int64 field in-place
 pub fn Table::mutate_int64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   value : Int64,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1838,7 +1903,7 @@ pub fn Table::mutate_int64(
 /// Mutate a Float32 field in-place
 pub fn Table::mutate_float32(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   value : Float,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1854,7 +1919,7 @@ pub fn Table::mutate_float32(
 /// Mutate a Float64 field in-place
 pub fn Table::mutate_float64(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   value : Double,
 ) -> Bool {
   let offset = self.vtable_offset(size_voffset * (2 + field_slot))
@@ -1870,9 +1935,9 @@ pub fn Table::mutate_float64(
 /// Mutate an element in an Int32 vector
 pub fn Table::mutate_vector_int32(
   self : Table,
-  field_slot : Int,
-  index : Int,
-  value : Int,
+  field_slot : Int32,
+  index : Int32,
+  value : Int32,
 ) -> Bool {
   let start = self.get_vector_start(field_slot)
   if start != 0 && index >= 0 && index < self.get_vector_length(field_slot) {
@@ -1887,8 +1952,8 @@ pub fn Table::mutate_vector_int32(
 /// Mutate an element in a Float64 vector
 pub fn Table::mutate_vector_float64(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
   value : Double,
 ) -> Bool {
   let start = self.get_vector_start(field_slot)
@@ -1904,8 +1969,8 @@ pub fn Table::mutate_vector_float64(
 /// Mutate an element in a byte vector
 pub fn Table::mutate_vector_byte(
   self : Table,
-  field_slot : Int,
-  index : Int,
+  field_slot : Int32,
+  index : Int32,
   value : Byte,
 ) -> Bool {
   let start = self.get_vector_start(field_slot)
@@ -1933,9 +1998,9 @@ pub fn Table::mutate_vector_byte(
 /// Verifier options
 pub struct VerifierOptions {
   /// Maximum nesting depth of tables and vectors
-  max_depth : Int
+  max_depth : Int32
   /// Maximum number of tables to verify
-  max_tables : Int
+  max_tables : Int32
   /// Check alignment of data
   check_alignment : Bool
 }
@@ -1949,8 +2014,8 @@ pub fn VerifierOptions::default() -> VerifierOptions {
 ///|
 /// Create custom verifier options
 pub fn VerifierOptions::new(
-  max_depth : Int,
-  max_tables : Int,
+  max_depth : Int32,
+  max_tables : Int32,
   check_alignment : Bool,
 ) -> VerifierOptions {
   { max_depth, max_tables, check_alignment, }
@@ -1961,8 +2026,8 @@ pub fn VerifierOptions::new(
 pub struct Verifier {
   buf : ByteBuffer
   opts : VerifierOptions
-  mut depth : Int
-  mut num_tables : Int
+  mut depth : Int32
+  mut num_tables : Int32
 }
 
 ///|
@@ -1979,7 +2044,11 @@ pub fn Verifier::from_buffer(buf : ByteBuffer) -> Verifier {
 
 ///|
 /// Check if a range is within buffer bounds
-pub fn Verifier::verify_range(self : Verifier, start : Int, len : Int) -> Bool {
+pub fn Verifier::verify_range(
+  self : Verifier,
+  start : Int32,
+  len : Int32,
+) -> Bool {
   start >= 0 && len >= 0 && start + len <= self.buf.length()
 }
 
@@ -1987,8 +2056,8 @@ pub fn Verifier::verify_range(self : Verifier, start : Int, len : Int) -> Bool {
 /// Check alignment
 pub fn Verifier::verify_alignment(
   self : Verifier,
-  pos : Int,
-  align : Int,
+  pos : Int32,
+  align : Int32,
 ) -> Bool {
   if self.opts.check_alignment {
     (pos & (align - 1)) == 0
@@ -1999,13 +2068,17 @@ pub fn Verifier::verify_alignment(
 
 ///|
 /// Verify a scalar at position
-pub fn Verifier::verify_scalar(self : Verifier, pos : Int, size : Int) -> Bool {
+pub fn Verifier::verify_scalar(
+  self : Verifier,
+  pos : Int32,
+  size : Int32,
+) -> Bool {
   self.verify_alignment(pos, size) && self.verify_range(pos, size)
 }
 
 ///|
 /// Verify a string at offset position
-pub fn Verifier::verify_string(self : Verifier, pos : Int) -> Bool {
+pub fn Verifier::verify_string(self : Verifier, pos : Int32) -> Bool {
   // Check we can read the length
   if not(self.verify_range(pos, size_uoffset)) {
     return false
@@ -2023,8 +2096,8 @@ pub fn Verifier::verify_string(self : Verifier, pos : Int) -> Bool {
 /// Verify a vector at offset position
 pub fn Verifier::verify_vector(
   self : Verifier,
-  pos : Int,
-  elem_size : Int,
+  pos : Int32,
+  elem_size : Int32,
 ) -> Bool {
   // Check we can read the length
   if not(self.verify_range(pos, size_uoffset)) {
@@ -2037,7 +2110,7 @@ pub fn Verifier::verify_vector(
 
 ///|
 /// Verify a table at position (basic verification)
-pub fn Verifier::verify_table_start(self : Verifier, pos : Int) -> Bool {
+pub fn Verifier::verify_table_start(self : Verifier, pos : Int32) -> Bool {
   // Check depth limit
   if self.depth >= self.opts.max_depth {
     return false
@@ -2183,7 +2256,7 @@ pub fn ByteBuffer::verify_size_prefixed(self : ByteBuffer) -> Bool {
 pub fn Builder::create_nested_flatbuffer(
   self : Builder,
   nested_bytes : FixedArray[Byte],
-) -> Int {
+) -> Int32 {
   self.create_byte_vector(nested_bytes)
 }
 
@@ -2193,7 +2266,7 @@ pub fn Builder::create_nested_flatbuffer(
 pub fn Builder::create_nested_flatbuffer_from_builder(
   self : Builder,
   nested_builder : Builder,
-) -> Int {
+) -> Int32 {
   self.create_nested_flatbuffer(nested_builder.to_fixed_array())
 }
 
@@ -2203,7 +2276,7 @@ pub fn Builder::create_nested_flatbuffer_from_builder(
 /// Returns None if the field is not present.
 pub fn Table::get_nested_flatbuffer(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
 ) -> ByteBuffer? {
   let vec_offset = self.vtable_offset(size_voffset * (2 + field_slot))
   if vec_offset == 0 {
@@ -2226,7 +2299,7 @@ pub fn Table::get_nested_flatbuffer(
 ///|
 /// Get a nested FlatBuffer's root table directly.
 /// Returns None if the field is not present.
-pub fn Table::get_nested_root(self : Table, field_slot : Int) -> Table? {
+pub fn Table::get_nested_root(self : Table, field_slot : Int32) -> Table? {
   match self.get_nested_flatbuffer(field_slot) {
     Some(nested_buf) => Some(Table::get_root(nested_buf))
     None => None
@@ -2238,7 +2311,7 @@ pub fn Table::get_nested_root(self : Table, field_slot : Int) -> Table? {
 /// Returns true if the field is absent or contains a valid FlatBuffer.
 pub fn Table::verify_nested_flatbuffer(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
   verifier : Verifier,
 ) -> Bool {
   match self.get_nested_flatbuffer(field_slot) {
@@ -2268,9 +2341,9 @@ pub fn Table::verify_nested_flatbuffer(
 pub enum JsonValue {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Int64(Int64)
-  UInt(UInt)
+  UInt(UInt32)
   UInt64(UInt64)
   Float(Double)
   String(String)
@@ -2292,7 +2365,7 @@ pub fn JsonValue::bool(b : Bool) -> JsonValue {
 
 ///|
 /// Create an integer JSON value
-pub fn JsonValue::int(n : Int) -> JsonValue {
+pub fn JsonValue::int(n : Int32) -> JsonValue {
   Int(n)
 }
 
@@ -2304,7 +2377,7 @@ pub fn JsonValue::int64(n : Int64) -> JsonValue {
 
 ///|
 /// Create a UInt JSON value
-pub fn JsonValue::uint(n : UInt) -> JsonValue {
+pub fn JsonValue::uint(n : UInt32) -> JsonValue {
   UInt(n)
 }
 
@@ -2341,14 +2414,14 @@ pub fn JsonValue::object(fields : Array[(String, JsonValue)]) -> JsonValue {
 ///|
 /// Convert a JsonValue to a JSON string
 pub fn JsonValue::to_string(self : JsonValue) -> String {
-  let buf = @buffer.new(size_hint=128)
+  let buf = StringBuilder(capacity=128)
   json_value_to_buffer(buf, self)
-  buf.contents().to_unchecked_string()
+  buf.to_string()
 }
 
 ///|
 /// Write JsonValue to buffer (internal helper)
-fn json_value_to_buffer(buf : @buffer.Buffer, value : JsonValue) -> Unit {
+fn json_value_to_buffer(buf : StringBuilder, value : JsonValue) -> Unit {
   match value {
     Null => buf.write_string("null")
     Bool(b) =>
@@ -2391,7 +2464,7 @@ fn json_value_to_buffer(buf : @buffer.Buffer, value : JsonValue) -> Unit {
 
 ///|
 /// Write escaped string to buffer (internal helper)
-fn json_escape_string_to_buffer(buf : @buffer.Buffer, s : String) -> Unit {
+fn json_escape_string_to_buffer(buf : StringBuilder, s : String) -> Unit {
   buf.write_char('\u{22}')
   for c in s {
     match c {
@@ -2459,7 +2532,7 @@ pub fn JsonObjectBuilder::add_bool(
 pub fn JsonObjectBuilder::add_int(
   self : JsonObjectBuilder,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> JsonObjectBuilder {
   self.fields.push((name, Int(value)))
   self
@@ -2481,7 +2554,7 @@ pub fn JsonObjectBuilder::add_int64(
 pub fn JsonObjectBuilder::add_uint(
   self : JsonObjectBuilder,
   name : String,
-  value : UInt,
+  value : UInt32,
 ) -> JsonObjectBuilder {
   self.fields.push((name, UInt(value)))
   self
@@ -2571,7 +2644,7 @@ pub fn JsonObjectBuilder::to_json_string(self : JsonObjectBuilder) -> String {
 
 ///|
 /// Convert an int vector to JSON array
-pub fn Table::vector_int32_to_json(self : Table, slot : Int) -> JsonValue {
+pub fn Table::vector_int32_to_json(self : Table, slot : Int32) -> JsonValue {
   let len = self.get_vector_length(slot)
   if len == 0 {
     return Array([])
@@ -2585,7 +2658,7 @@ pub fn Table::vector_int32_to_json(self : Table, slot : Int) -> JsonValue {
 
 ///|
 /// Convert a byte vector to JSON array
-pub fn Table::vector_byte_to_json(self : Table, slot : Int) -> JsonValue {
+pub fn Table::vector_byte_to_json(self : Table, slot : Int32) -> JsonValue {
   let len = self.get_vector_length(slot)
   if len == 0 {
     return Array([])
@@ -2698,9 +2771,9 @@ pub fn FieldType::table() -> FieldType {
 /// Field definition for schema
 pub struct FieldDef {
   name : String
-  slot : Int
+  slot : Int32
   field_type : FieldType
-  default_int : Int
+  default_int : Int32
   default_bool : Bool
 }
 
@@ -2708,7 +2781,7 @@ pub struct FieldDef {
 /// Create a new field definition
 pub fn FieldDef::new(
   name : String,
-  slot : Int,
+  slot : Int32,
   field_type : FieldType,
 ) -> FieldDef {
   { name, slot, field_type, default_int: 0, default_bool: false, }
@@ -2718,9 +2791,9 @@ pub fn FieldDef::new(
 /// Create a field definition with int default
 pub fn FieldDef::with_default_int(
   name : String,
-  slot : Int,
+  slot : Int32,
   field_type : FieldType,
-  default : Int,
+  default : Int32,
 ) -> FieldDef {
   { name, slot, field_type, default_int: default, default_bool: false, }
 }
@@ -2729,7 +2802,7 @@ pub fn FieldDef::with_default_int(
 /// Create a field definition with bool default
 pub fn FieldDef::with_default_bool(
   name : String,
-  slot : Int,
+  slot : Int32,
   default : Bool,
 ) -> FieldDef {
   { name, slot, field_type: Bool, default_int: 0, default_bool: default, }
@@ -2740,13 +2813,13 @@ pub fn FieldDef::with_default_bool(
 pub struct TableSchema {
   name : String
   fields : Array[FieldDef]
-  field_map : Map[String, Int] // name -> index in fields array
+  field_map : Map[String, Int32] // name -> index in fields array
 }
 
 ///|
 /// Create a new table schema
 pub fn TableSchema::new(name : String, fields : Array[FieldDef]) -> TableSchema {
-  let field_map : Map[String, Int] = {}
+  let field_map : Map[String, Int32] = {}
   for i = 0; i < fields.length(); i = i + 1 {
     field_map.set(fields[i].name, i)
   }
@@ -2764,7 +2837,7 @@ pub fn TableSchema::get_field(self : TableSchema, name : String) -> FieldDef? {
 
 ///|
 /// Get number of fields
-pub fn TableSchema::field_count(self : TableSchema) -> Int {
+pub fn TableSchema::field_count(self : TableSchema) -> Int32 {
   self.fields.length()
 }
 
@@ -2802,7 +2875,7 @@ pub fn ObjectReader::get_bool(self : ObjectReader, name : String) -> Bool {
 
 ///|
 /// Get an int32 field by name
-pub fn ObjectReader::get_int32(self : ObjectReader, name : String) -> Int {
+pub fn ObjectReader::get_int32(self : ObjectReader, name : String) -> Int32 {
   match self.schema.get_field(name) {
     Some(field) => self.table.get_int32(field.slot, field.default_int)
     None => 0
@@ -2811,7 +2884,7 @@ pub fn ObjectReader::get_int32(self : ObjectReader, name : String) -> Int {
 
 ///|
 /// Get a uint8 field by name
-pub fn ObjectReader::get_uint8(self : ObjectReader, name : String) -> Int {
+pub fn ObjectReader::get_uint8(self : ObjectReader, name : String) -> Int32 {
   match self.schema.get_field(name) {
     Some(field) => self.table.get_uint8(field.slot, field.default_int)
     None => 0
@@ -2820,7 +2893,7 @@ pub fn ObjectReader::get_uint8(self : ObjectReader, name : String) -> Int {
 
 ///|
 /// Get an int16 field by name
-pub fn ObjectReader::get_int16(self : ObjectReader, name : String) -> Int {
+pub fn ObjectReader::get_int16(self : ObjectReader, name : String) -> Int32 {
   match self.schema.get_field(name) {
     Some(field) => self.table.get_int16(field.slot, field.default_int)
     None => 0
@@ -2841,7 +2914,7 @@ pub fn ObjectReader::get_string(self : ObjectReader, name : String) -> String {
 pub fn ObjectReader::get_vector_length(
   self : ObjectReader,
   name : String,
-) -> Int {
+) -> Int32 {
   match self.schema.get_field(name) {
     Some(field) => self.table.get_vector_length(field.slot)
     None => 0
@@ -2903,9 +2976,9 @@ pub fn ObjectReader::to_json(self : ObjectReader) -> JsonValue {
 pub struct ObjectBuilder {
   builder : Builder
   schema : TableSchema
-  string_offsets : Map[String, Int] // field name -> string offset
-  vector_offsets : Map[String, Int] // field name -> vector offset
-  table_offsets : Map[String, Int] // field name -> table offset
+  string_offsets : Map[String, Int32] // field name -> string offset
+  vector_offsets : Map[String, Int32] // field name -> vector offset
+  table_offsets : Map[String, Int32] // field name -> table offset
 }
 
 ///|
@@ -2958,7 +3031,7 @@ pub fn ObjectBuilder::set_shared_string(
 pub fn ObjectBuilder::set_int32_vector(
   self : ObjectBuilder,
   name : String,
-  values : Array[Int],
+  values : Array[Int32],
 ) -> ObjectBuilder {
   let offset = self.builder.create_int32_vector(values)
   self.vector_offsets.set(name, offset)
@@ -2970,7 +3043,7 @@ pub fn ObjectBuilder::set_int32_vector(
 pub fn ObjectBuilder::set_table_offset(
   self : ObjectBuilder,
   name : String,
-  offset : Int,
+  offset : Int32,
 ) -> ObjectBuilder {
   self.table_offsets.set(name, offset)
   self
@@ -3001,7 +3074,7 @@ pub fn ObjectBuilder::add_bool(
 pub fn ObjectBuilder::add_int32(
   self : ObjectBuilder,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> ObjectBuilder {
   match self.schema.get_field(name) {
     Some(field) => self.builder.add_int32(field.slot, value, field.default_int)
@@ -3015,7 +3088,7 @@ pub fn ObjectBuilder::add_int32(
 pub fn ObjectBuilder::add_uint8(
   self : ObjectBuilder,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> ObjectBuilder {
   match self.schema.get_field(name) {
     Some(field) => self.builder.add_uint8(field.slot, value, field.default_int)
@@ -3029,7 +3102,7 @@ pub fn ObjectBuilder::add_uint8(
 pub fn ObjectBuilder::add_int16(
   self : ObjectBuilder,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> ObjectBuilder {
   match self.schema.get_field(name) {
     Some(field) => self.builder.add_int16(field.slot, value, field.default_int)
@@ -3069,7 +3142,7 @@ pub fn ObjectBuilder::finish_fields(self : ObjectBuilder) -> Unit {
 
 ///|
 /// End the object and return its offset
-pub fn ObjectBuilder::end(self : ObjectBuilder) -> Int {
+pub fn ObjectBuilder::end(self : ObjectBuilder) -> Int32 {
   self.finish_fields()
   self.builder.end_object()
 }
@@ -3090,14 +3163,14 @@ pub fn ObjectBuilder::finish_buffer(self : ObjectBuilder) -> Unit {
 /// Use when building many FlatBuffers in a loop.
 pub struct BuilderPool {
   pool : Array[Builder]
-  default_size : Int
+  default_size : Int32
 }
 
 ///|
 /// Create a new BuilderPool
 pub fn BuilderPool::new(
-  pool_size? : Int = 4,
-  default_buffer_size? : Int = 1024,
+  pool_size~ : Int32 = 4,
+  default_buffer_size~ : Int32 = 1024,
 ) -> BuilderPool {
   let pool : Array[Builder] = []
   for i = 0; i < pool_size; i = i + 1 {
@@ -3130,11 +3203,11 @@ pub fn BuilderPool::release(self : BuilderPool, builder : Builder) -> Unit {
 /// Batch read multiple int32 values from a vector efficiently
 pub fn Table::get_vector_int32_batch(
   self : Table,
-  field_slot : Int,
-  start_index : Int,
-  count : Int,
-) -> Array[Int] {
-  let result : Array[Int] = []
+  field_slot : Int32,
+  start_index : Int32,
+  count : Int32,
+) -> Array[Int32] {
+  let result : Array[Int32] = []
   let vec_start = self.get_vector_start(field_slot)
   let vec_len = self.get_vector_length(field_slot)
   if vec_start == 0 {
@@ -3155,9 +3228,9 @@ pub fn Table::get_vector_int32_batch(
 /// Batch read multiple float64 values from a vector efficiently
 pub fn Table::get_vector_float64_batch(
   self : Table,
-  field_slot : Int,
-  start_index : Int,
-  count : Int,
+  field_slot : Int32,
+  start_index : Int32,
+  count : Int32,
 ) -> Array[Double] {
   let result : Array[Double] = []
   let vec_start = self.get_vector_start(field_slot)
@@ -3180,7 +3253,7 @@ pub fn Table::get_vector_float64_batch(
 /// Get entire byte vector as FixedArray (optimized with blit)
 pub fn Table::get_vector_bytes_slice(
   self : Table,
-  field_slot : Int,
+  field_slot : Int32,
 ) -> FixedArray[Byte] {
   let vec_start = self.get_vector_start(field_slot)
   let vec_len = self.get_vector_length(field_slot)
@@ -3196,8 +3269,8 @@ pub fn Table::get_vector_bytes_slice(
 /// Pre-compute vtable offset once and use for multiple field reads
 pub struct CachedTableReader {
   table : Table
-  vtable_offset : Int
-  vtable_size : Int
+  vtable_offset : Int32
+  vtable_size : Int32
 }
 
 ///|
@@ -3212,8 +3285,8 @@ pub fn CachedTableReader::new(table : Table) -> CachedTableReader {
 /// Fast field offset lookup using cached vtable
 fn CachedTableReader::field_offset(
   self : CachedTableReader,
-  field_slot : Int,
-) -> Int {
+  field_slot : Int32,
+) -> Int32 {
   let field = size_voffset * (2 + field_slot)
   if field < self.vtable_size {
     self.table.buf.read_uint16(self.vtable_offset + field)
@@ -3226,9 +3299,9 @@ fn CachedTableReader::field_offset(
 /// Fast int32 read
 pub fn CachedTableReader::get_int32(
   self : CachedTableReader,
-  field_slot : Int,
-  default : Int,
-) -> Int {
+  field_slot : Int32,
+  default : Int32,
+) -> Int32 {
   let offset = self.field_offset(field_slot)
   if offset != 0 {
     self.table.buf.read_int32(self.table.pos + offset)
@@ -3241,7 +3314,7 @@ pub fn CachedTableReader::get_int32(
 /// Fast float64 read
 pub fn CachedTableReader::get_float64(
   self : CachedTableReader,
-  field_slot : Int,
+  field_slot : Int32,
   default : Double,
 ) -> Double {
   let offset = self.field_offset(field_slot)
@@ -3256,7 +3329,7 @@ pub fn CachedTableReader::get_float64(
 /// Fast bool read
 pub fn CachedTableReader::get_bool(
   self : CachedTableReader,
-  field_slot : Int,
+  field_slot : Int32,
   default : Bool,
 ) -> Bool {
   let offset = self.field_offset(field_slot)
@@ -3271,7 +3344,7 @@ pub fn CachedTableReader::get_bool(
 /// Fast string read
 pub fn CachedTableReader::get_string(
   self : CachedTableReader,
-  field_slot : Int,
+  field_slot : Int32,
   default : String,
 ) -> String {
   let offset = self.field_offset(field_slot)

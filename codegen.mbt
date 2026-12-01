@@ -116,14 +116,14 @@ pub struct FieldAst {
   field_type : FieldTypeAst
   default_value : String?
   deprecated : Bool
-  id : Int? // explicit field id
+  id : Int32? // explicit field id
 }
 
 ///|
 /// Enum value definition
 pub struct EnumValueAst {
   name : String
-  value : Int?
+  value : Int32?
 }
 
 ///|
@@ -178,7 +178,7 @@ pub fn SchemaAst::new() -> SchemaAst {
 
 ///|
 /// Get char from string at index
-fn string_char_at(s : String, i : Int) -> Char {
+fn string_char_at(s : String, i : Int32) -> Char {
   s[i].to_int().unsafe_to_char()
 }
 
@@ -186,9 +186,9 @@ fn string_char_at(s : String, i : Int) -> Char {
 /// Parser state
 priv struct Parser {
   input : String
-  mut pos : Int
-  mut line : Int
-  mut col : Int
+  mut pos : Int32
+  mut line : Int32
+  mut col : Int32
 }
 
 ///|
@@ -308,7 +308,7 @@ fn Parser::expect(self : Parser, expected : Char) -> Bool {
 }
 
 ///|
-fn Parser::parse_number(self : Parser) -> Int {
+fn Parser::parse_number(self : Parser) -> Int32 {
   self.skip_whitespace()
   let result : Array[Char] = []
   let mut negative = false
@@ -337,7 +337,7 @@ fn Parser::parse_number(self : Parser) -> Int {
 }
 
 ///|
-fn parse_int_from_chars(chars : Array[Char]) -> Int {
+fn parse_int_from_chars(chars : Array[Char]) -> Int32 {
   let mut result = 0
   for c in chars {
     result = result * 10 + (c.to_int() - '0'.to_int())
@@ -767,7 +767,7 @@ fn generate_enum(enum_def : EnumAst) -> String {
 
 ///|
 /// Calculate struct size in bytes
-fn calc_struct_size(struct_def : StructAst) -> Int {
+fn calc_struct_size(struct_def : StructAst) -> Int32 {
   let mut size = 0
   for field in struct_def.fields {
     match field.field_type {
@@ -1318,7 +1318,7 @@ fn is_enum_type(schema : SchemaAst, type_name : String) -> Bool {
 fn generate_field_getter(
   type_name : String,
   field : FieldAst,
-  slot : Int,
+  slot : Int32,
   schema : SchemaAst,
 ) -> String {
   let lines : Array[String] = []
