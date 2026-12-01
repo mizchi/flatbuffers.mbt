@@ -1,6 +1,6 @@
 name = "mizchi/flatbuffers"
 
-version = "0.1.4"
+version = "0.1.5"
 
 import {
   "moonbitlang/x@0.5.9",
@@ -8,7 +8,7 @@ import {
 
 readme = "README.mbt.md"
 
-repository = "https://github.com/mizchi/flatbuffers"
+repository = "https://github.com/mizchi/flatbuffers.mbt"
 
 license = "Apache-2.0"
 
